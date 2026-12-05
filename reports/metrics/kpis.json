@@ -1,0 +1,160 @@
+{
+  "primary": [
+    {
+      "kpi_id": "kpi_1_avg_daily_rentals",
+      "name": "Average Daily Bike Rentals",
+      "value": 4504.3488372093025,
+      "unit": "rentals/day",
+      "business_definition": "Average number of rentals per recorded day: the baseline level of daily demand.",
+      "formula": "Average Daily Rentals = Total Daily Rentals / Number of Recorded Days",
+      "formula_latex": "\\mathrm{ADR}=\\frac{\\sum_{d=1}^{N} cnt_d}{N}",
+      "source_columns": [
+        "day.cnt",
+        "day.dteday"
+      ],
+      "n": 731,
+      "interpretation": "Across 731 recorded days the service averaged 4,504 rentals per day (SD 1,937, coefficient of variation 43%). The average hides strong growth: 3,406 per day in 2011 versus 5,600 in 2012, so a two-year average understates 2012 demand and overstates 2011 demand.",
+      "dashboard_representation": "KPI card on Executive Overview; reference line on the daily trend chart",
+      "extra": {
+        "total_rentals": 3292679,
+        "n_days": 731,
+        "std_daily": 1937.2114516187676,
+        "mean_by_year": {
+          "2011": 3405.7616438356163,
+          "2012": 5599.934426229508
+        }
+      }
+    },
+    {
+      "kpi_id": "kpi_2_registered_share",
+      "name": "Registered Rental Share",
+      "value": 81.16983161735475,
+      "unit": "% of rentals",
+      "business_definition": "Proportion of rental transactions made by registered members: indicates how much demand is habitual versus casual.",
+      "formula": "Registered Rental Share (%) = (Total Registered Rentals / Total Rentals) x 100",
+      "formula_latex": "\\mathrm{RRS}=\\frac{\\sum_{d} registered_d}{\\sum_{d} cnt_d}\\times 100",
+      "source_columns": [
+        "day.registered",
+        "day.cnt"
+      ],
+      "n": 731,
+      "interpretation": "81.2% of all rental transactions were made by registered users (2,672,662 of 3,292,679). This is a share of rental transactions, not of unique customers. The share was 80.1% in 2011 and 81.8% in 2012, and ranged from 68.1% to 86.8% across day types (Holiday 71.5%, Weekend 68.1%, Working day 86.8%).",
+      "dashboard_representation": "KPI card on Executive Overview; donut/bar in Demand Analysis",
+      "extra": {
+        "total_registered": 2672662,
+        "total_rentals": 3292679,
+        "share_by_year_pct": {
+          "2011": 80.11009546272513,
+          "2012": 81.81257977259688
+        },
+        "share_by_daytype_pct": {
+          "Holiday": 71.49359342130427,
+          "Weekend": 68.0665933345917,
+          "Working day": 86.77003677352656
+        }
+      }
+    },
+    {
+      "kpi_id": "kpi_3_peak_hour_demand",
+      "name": "Peak-Hour Average Demand",
+      "value": 461.45205479452056,
+      "unit": "rentals/hour",
+      "business_definition": "The hour of day with the highest average demand, and that demand: where operational readiness matters most.",
+      "formula": "Average Demand at Hour h = Sum of Observed Rentals at Hour h / Number of Observed Records at Hour h; peak = argmax over h",
+      "formula_latex": "\\bar{c}_h=\\frac{1}{n_h}\\sum_{i:\\,hr_i=h} cnt_i,\\qquad h^{*}=\\arg\\max_h \\bar{c}_h",
+      "source_columns": [
+        "hour.hr",
+        "hour.cnt"
+      ],
+      "n": 17379,
+      "interpretation": "Demand peaks at 17:00, averaging 461.5 rentals per hour (based on 730 observed records; 1 of 731 days have no record for that hour). The peak depends on the day type: 17:00 on working days (525 rentals/hour) versus 13:00 on weekend days (380). Treating the 165 absent hourly slots as zero rentals gives the same peak hour (17:00) with 460.8 rentals/hour.",
+      "dashboard_representation": "KPI card on Executive Overview (hour and demand, with observation count); highlighted bar in the hourly chart",
+      "extra": {
+        "peak_hour": 17,
+        "peak_mean": 461.45205479452056,
+        "n_observed_at_peak": 730,
+        "n_absent_at_peak": 1,
+        "peak_hour_working_day": 17,
+        "peak_mean_working_day": 525.2905811623247,
+        "peak_hour_weekend": 13,
+        "peak_mean_weekend": 380.15238095238095,
+        "min_observations_any_hour": 697,
+        "max_observations_any_hour": 730,
+        "zero_filled_peak_hour": 17,
+        "zero_filled_peak_mean": 460.8207934336525
+      }
+    }
+  ],
+  "supporting": [
+    {
+      "metric_id": "total_rentals",
+      "name": "Total historical rental volume",
+      "value": 3292679,
+      "unit": "rentals",
+      "calculation": "Sum of cnt over all days"
+    },
+    {
+      "metric_id": "total_casual",
+      "name": "Total casual rentals",
+      "value": 620017,
+      "unit": "rentals",
+      "calculation": "Sum of casual"
+    },
+    {
+      "metric_id": "total_registered",
+      "name": "Total registered rentals",
+      "value": 2672662,
+      "unit": "rentals",
+      "calculation": "Sum of registered"
+    },
+    {
+      "metric_id": "avg_hourly_observed",
+      "name": "Average hourly rentals (observed records)",
+      "value": 189.46308763450142,
+      "unit": "rentals/hour",
+      "calculation": "Sum of cnt / 17,379 observed hourly records"
+    },
+    {
+      "metric_id": "avg_hourly_all_slots",
+      "name": "Average hourly rentals (all possible slots)",
+      "value": 187.68120155038758,
+      "unit": "rentals/hour",
+      "calculation": "Sum of cnt / 17,544 possible hourly slots (assumes absent slots = 0 rentals)"
+    },
+    {
+      "metric_id": "avg_weekend_daily",
+      "name": "Average weekend demand (Saturday and Sunday)",
+      "value": 4389.685714285714,
+      "unit": "rentals/day",
+      "calculation": "Mean daily cnt over 210 weekend days"
+    },
+    {
+      "metric_id": "avg_working_daily",
+      "name": "Average working-day demand",
+      "value": 4584.82,
+      "unit": "rentals/day",
+      "calculation": "Mean daily cnt over 500 working days"
+    },
+    {
+      "metric_id": "avg_nonworking_daily",
+      "name": "Average non-working-day demand (weekends and holidays)",
+      "value": 4330.168831168831,
+      "unit": "rentals/day",
+      "calculation": "Mean daily cnt over 231 non-working days"
+    },
+    {
+      "metric_id": "peak_daily",
+      "name": "Peak daily rental demand (2012-09-15)",
+      "value": 8714,
+      "unit": "rentals/day",
+      "calculation": "Maximum daily cnt"
+    },
+    {
+      "metric_id": "lowest_daily",
+      "name": "Lowest daily rental demand (2012-10-29)",
+      "value": 22,
+      "unit": "rentals/day",
+      "calculation": "Minimum daily cnt"
+    }
+  ]
+}

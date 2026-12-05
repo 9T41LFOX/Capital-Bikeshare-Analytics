@@ -1,0 +1,34 @@
+{
+  "model": "HistGradientBoosting (Poisson loss)",
+  "params": {
+    "learning_rate": 0.05,
+    "max_iter": 400,
+    "max_leaf_nodes": 15
+  },
+  "features": [
+    "hr",
+    "season",
+    "yr",
+    "mnth",
+    "holiday",
+    "weekday",
+    "workingday",
+    "weathersit",
+    "temp",
+    "hum",
+    "windspeed"
+  ],
+  "target": "cnt",
+  "evaluated_model_trained_on": [
+    "2011-01-01",
+    "2012-08-31"
+  ],
+  "deployed_model_trained_on": [
+    "2011-01-01",
+    "2012-12-31"
+  ],
+  "sklearn_version": "1.9.1",
+  "python_version": "3.14.6",
+  "random_seed": 42,
+  "note": "Hold-out metrics describe the train-only model. The deployed model has the same configuration refit on all data."
+}

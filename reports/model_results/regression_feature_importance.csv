@@ -1,0 +1,12 @@
+feature,rmse_increase,rmse_increase_std,method
+hr,188.87945309270668,2.9796388007810877,permutation on hold-out
+temp,60.25034756744102,1.5681355722636219,permutation on hold-out
+workingday,58.52709997963528,2.0587912107730215,permutation on hold-out
+yr,57.962696780393216,,"ablation: refit without yr (permutation is uninformative, yr is constant in the hold-out)"
+hum,18.38851359416739,1.3301169874758452,permutation on hold-out
+weekday,9.87568564439916,0.2988684455821595,permutation on hold-out
+weathersit,7.4331576938930555,0.9553791705386891,permutation on hold-out
+mnth,3.8571897904727392,0.37487232921374075,permutation on hold-out
+season,3.211843398271364,0.3381914499576766,permutation on hold-out
+holiday,1.088276646265065,0.14098027618556616,permutation on hold-out
+windspeed,0.8979248629191516,0.17141642950774105,permutation on hold-out

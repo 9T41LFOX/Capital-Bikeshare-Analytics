@@ -1,0 +1,7 @@
+series,test,statistic,p_value,note
+log(cnt),ADF (H0: unit root),-2.4821896691642635,0.1198681268793984,stationary if p < 0.05
+log(cnt),KPSS (H0: stationary),2.0368480892283443,0.01,"non-stationary if p < 0.05 (p is bounded to [0.01, 0.10] by the test tables)"
+diff(log cnt),ADF (H0: unit root),-10.443688617016102,1.499134102375494e-18,stationary if p < 0.05
+diff(log cnt),KPSS (H0: stationary),0.22489682778089556,0.1,"non-stationary if p < 0.05 (p is bounded to [0.01, 0.10] by the test tables)"
+weekly-diff of diff(log cnt),ADF (H0: unit root),-10.594263668792621,6.409778589842797e-19,stationary if p < 0.05
+weekly-diff of diff(log cnt),KPSS (H0: stationary),0.06710214403050425,0.1,"non-stationary if p < 0.05 (p is bounded to [0.01, 0.10] by the test tables)"

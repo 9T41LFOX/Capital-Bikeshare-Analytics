@@ -1,0 +1,15 @@
+name,passed,detail
+no_missing_values,True,0 missing cells
+no_duplicate_rows,True,0 duplicated rows
+unique_key,True,0 duplicated dteday/hr keys
+instant_is_sequential,True,instant runs 1..n without gaps
+date_range_as_documented,True,2011-01-01 to 2012-12-31
+categorical_codes_valid,True,all codes within Readme ranges
+yr_matches_date,True,yr == year(dteday) - 2011
+mnth_matches_date,True,mnth == month(dteday)
+weekday_matches_date_sunday0,True,weekday coding is 0=Sunday ... 6=Saturday
+season_follows_date_rule,True,"0 rows disagree; season 1 = Dec 21-Mar 20 (winter), 2 spring, 3 summer, 4 fall"
+workingday_logic,True,0 rows violate workingday = weekday(Mon-Fri) & not holiday
+counts_non_negative,True,0 negative counts
+cnt_equals_casual_plus_registered,True,0 rows violate cnt = casual + registered
+normalised_values_in_unit_interval,True,"temp, atemp, hum, windspeed all within [0, 1]"

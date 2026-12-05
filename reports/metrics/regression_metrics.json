@@ -1,0 +1,181 @@
+{
+  "training_period": [
+    "2011-01-01",
+    "2012-08-31"
+  ],
+  "n_train": 14491,
+  "test_period": [
+    "2012-09-01",
+    "2012-12-31"
+  ],
+  "n_test": 2888,
+  "event_window": [
+    "2012-10-29",
+    "2012-10-30"
+  ],
+  "n_test_in_event_window": 12,
+  "cv_folds": [
+    {
+      "label": "2011-11-01 to 2011-12-31",
+      "n_train": 7185,
+      "n_test": 1460
+    },
+    {
+      "label": "2012-01-01 to 2012-02-29",
+      "n_train": 8645,
+      "n_test": 1433
+    },
+    {
+      "label": "2012-03-01 to 2012-04-30",
+      "n_train": 10078,
+      "n_test": 1461
+    },
+    {
+      "label": "2012-05-01 to 2012-06-30",
+      "n_train": 11539,
+      "n_test": 1464
+    },
+    {
+      "label": "2012-07-01 to 2012-08-31",
+      "n_train": 13003,
+      "n_test": 1488
+    }
+  ],
+  "selection": {
+    "rule": "simplest model within 5% of the best mean CV RMSE",
+    "best_cv_rmse": 71.91128927678953,
+    "best_cv_model": "HistGradientBoosting (Poisson loss)",
+    "threshold_rmse": 75.50685374062901,
+    "eligible_models": [
+      {
+        "model": "HistGradientBoosting",
+        "rmse_mean": 74.69146929244768,
+        "complexity": 3
+      },
+      {
+        "model": "HistGradientBoosting (Poisson loss)",
+        "rmse_mean": 71.91128927678953,
+        "complexity": 3
+      }
+    ],
+    "chosen": "HistGradientBoosting (Poisson loss)",
+    "chosen_params": "{'learning_rate': 0.05, 'max_iter': 400, 'max_leaf_nodes': 15}"
+  },
+  "selected_model": "HistGradientBoosting (Poisson loss)",
+  "selected_params": {
+    "learning_rate": 0.05,
+    "max_iter": 400,
+    "max_leaf_nodes": 15
+  },
+  "holdout_selected": {
+    "all hold-out days": {
+      "n": 2888.0,
+      "mae": 43.30213204209052,
+      "rmse": 67.05456967697634,
+      "r2": 0.9051029543193612,
+      "wape": 0.18025105159559207,
+      "bias": -22.83252686791737,
+      "median_ae": 24.736654440685253
+    },
+    "excluding event window": {
+      "n": 2876.0,
+      "mae": 43.171416985055544,
+      "rmse": 66.71963317690692,
+      "r2": 0.9062493117628652,
+      "wape": 0.17924907604168164,
+      "bias": -23.1622555401352,
+      "median_ae": 24.59896980989521
+    }
+  },
+  "ablation_without_yr": {
+    "n": 2888,
+    "mae": 86.69478756110577,
+    "rmse": 125.01726645736956,
+    "r2": 0.670135233577632,
+    "wape": 0.36087891955426554,
+    "bias": -81.45778836603338,
+    "median_ae": 57.552406645979666
+  },
+  "residuals": {
+    "mean_residual": 22.83252686791737,
+    "std_residual": 63.058448205438786,
+    "skewness": 0.2124291079520498,
+    "share_within_50": 0.6904432132963989,
+    "share_within_100": 0.8801939058171745,
+    "spearman_abs_resid_vs_pred": 0.6384961471111792,
+    "acf_lag1": 0.633227147703696,
+    "acf_lag24_rows": 0.3597696533986461,
+    "approx_95pct_bound_if_independent": 0.036471823450674554,
+    "n_predictions_clipped_at_zero": 0
+  },
+  "feature_importance": [
+    {
+      "feature": "hr",
+      "rmse_increase": 188.87945309270668,
+      "rmse_increase_std": 2.9796388007810877,
+      "method": "permutation on hold-out"
+    },
+    {
+      "feature": "temp",
+      "rmse_increase": 60.25034756744102,
+      "rmse_increase_std": 1.5681355722636219,
+      "method": "permutation on hold-out"
+    },
+    {
+      "feature": "workingday",
+      "rmse_increase": 58.52709997963528,
+      "rmse_increase_std": 2.0587912107730215,
+      "method": "permutation on hold-out"
+    },
+    {
+      "feature": "yr",
+      "rmse_increase": 57.962696780393216,
+      "rmse_increase_std": null,
+      "method": "ablation: refit without yr (permutation is uninformative, yr is constant in the hold-out)"
+    },
+    {
+      "feature": "hum",
+      "rmse_increase": 18.38851359416739,
+      "rmse_increase_std": 1.3301169874758452,
+      "method": "permutation on hold-out"
+    },
+    {
+      "feature": "weekday",
+      "rmse_increase": 9.87568564439916,
+      "rmse_increase_std": 0.2988684455821595,
+      "method": "permutation on hold-out"
+    },
+    {
+      "feature": "weathersit",
+      "rmse_increase": 7.4331576938930555,
+      "rmse_increase_std": 0.9553791705386891,
+      "method": "permutation on hold-out"
+    },
+    {
+      "feature": "mnth",
+      "rmse_increase": 3.8571897904727392,
+      "rmse_increase_std": 0.37487232921374075,
+      "method": "permutation on hold-out"
+    },
+    {
+      "feature": "season",
+      "rmse_increase": 3.211843398271364,
+      "rmse_increase_std": 0.3381914499576766,
+      "method": "permutation on hold-out"
+    },
+    {
+      "feature": "holiday",
+      "rmse_increase": 1.088276646265065,
+      "rmse_increase_std": 0.14098027618556616,
+      "method": "permutation on hold-out"
+    },
+    {
+      "feature": "windspeed",
+      "rmse_increase": 0.8979248629191516,
+      "rmse_increase_std": 0.17141642950774105,
+      "method": "permutation on hold-out"
+    }
+  ],
+  "quick_mode": false,
+  "elapsed_seconds": 49.5
+}

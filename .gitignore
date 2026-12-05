@@ -1,0 +1,28 @@
+# Environments
+.venv/
+venv/
+env/
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.mypy_cache/
+.ruff_cache/
+# Local/secret config
+.env
+.streamlit/secrets.toml
+app/.streamlit/secrets.toml
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/settings.json
+# Large regenerable artefacts (re-create with `python main.py train`)
+models/*.joblib
+models/*.pkl
+reports/figures/*.png
+reports/figures/*.html
+
+# pytest temporary directory
+.pytest_tmp/

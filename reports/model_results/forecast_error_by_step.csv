@@ -1,0 +1,331 @@
+model,h,mae
+"ARIMA(1,1,1) on log scale",1,1011.158841791662
+"ARIMA(1,1,1) on log scale",2,1053.5535201356522
+"ARIMA(1,1,1) on log scale",3,881.3279169923959
+"ARIMA(1,1,1) on log scale",4,916.5799879889191
+"ARIMA(1,1,1) on log scale",5,892.1777100235432
+"ARIMA(1,1,1) on log scale",6,894.9585266911579
+"ARIMA(1,1,1) on log scale",7,911.0285837999583
+"ARIMA(1,1,1) on log scale",8,1188.95161594351
+"ARIMA(1,1,1) on log scale",9,1077.6488289144659
+"ARIMA(1,1,1) on log scale",10,924.4437688064734
+"ARIMA(1,1,1) on log scale",11,871.0289445855773
+"ARIMA(1,1,1) on log scale",12,894.7251662482709
+"ARIMA(1,1,1) on log scale",13,929.6775219648563
+"ARIMA(1,1,1) on log scale",14,943.9600257026489
+"ARIMA(1,1,1) on log scale",15,1154.4213956460496
+"ARIMA(1,1,1) on log scale",16,1144.407664706552
+"ARIMA(1,1,1) on log scale",17,915.900153901205
+"ARIMA(1,1,1) on log scale",18,991.4863498163257
+"ARIMA(1,1,1) on log scale",19,1011.3670934473155
+"ARIMA(1,1,1) on log scale",20,974.9899227037932
+"ARIMA(1,1,1) on log scale",21,985.3636739936098
+"ARIMA(1,1,1) on log scale",22,1247.3794012236765
+"ARIMA(1,1,1) on log scale",23,1224.79394623381
+"ARIMA(1,1,1) on log scale",24,1074.0914520884523
+"ARIMA(1,1,1) on log scale",25,1135.2047924060685
+"ARIMA(1,1,1) on log scale",26,1142.5413399871845
+"ARIMA(1,1,1) on log scale",27,1163.2640197122964
+"ARIMA(1,1,1) on log scale",28,1108.4540625610007
+"ARIMA(1,1,1) on log scale",29,1383.9552660398922
+"ARIMA(1,1,1) on log scale",30,1398.5678585973856
+Annual seasonal naive x year-over-year growth,1,1441.139426838537
+Annual seasonal naive x year-over-year growth,2,1360.9710719434934
+Annual seasonal naive x year-over-year growth,3,1303.8801686829393
+Annual seasonal naive x year-over-year growth,4,1249.8897162735134
+Annual seasonal naive x year-over-year growth,5,1471.655654480507
+Annual seasonal naive x year-over-year growth,6,1394.226765897941
+Annual seasonal naive x year-over-year growth,7,1289.279601965437
+Annual seasonal naive x year-over-year growth,8,1539.2635392621219
+Annual seasonal naive x year-over-year growth,9,1496.6714811364118
+Annual seasonal naive x year-over-year growth,10,1440.3518382602342
+Annual seasonal naive x year-over-year growth,11,1404.9338228468032
+Annual seasonal naive x year-over-year growth,12,1509.6613479984255
+Annual seasonal naive x year-over-year growth,13,1478.7851449455707
+Annual seasonal naive x year-over-year growth,14,1376.6349945117295
+Annual seasonal naive x year-over-year growth,15,1714.9534503547775
+Annual seasonal naive x year-over-year growth,16,1630.1433631029142
+Annual seasonal naive x year-over-year growth,17,1489.0018346109323
+Annual seasonal naive x year-over-year growth,18,1463.4626613809721
+Annual seasonal naive x year-over-year growth,19,1536.8194724121504
+Annual seasonal naive x year-over-year growth,20,1519.5594318126764
+Annual seasonal naive x year-over-year growth,21,1500.1553653179185
+Annual seasonal naive x year-over-year growth,22,1772.2788228613842
+Annual seasonal naive x year-over-year growth,23,1623.5465472772169
+Annual seasonal naive x year-over-year growth,24,1519.7985198021609
+Annual seasonal naive x year-over-year growth,25,1563.2690036934848
+Annual seasonal naive x year-over-year growth,26,1616.5158114940436
+Annual seasonal naive x year-over-year growth,27,1542.9825419090039
+Annual seasonal naive x year-over-year growth,28,1576.2292151043246
+Annual seasonal naive x year-over-year growth,29,1923.6966687315962
+Annual seasonal naive x year-over-year growth,30,1618.9129513636979
+"ETS(A,Ad,A) on log scale",1,1169.140043831586
+"ETS(A,Ad,A) on log scale",2,1108.3891134629791
+"ETS(A,Ad,A) on log scale",3,940.5594642889416
+"ETS(A,Ad,A) on log scale",4,930.3196625241272
+"ETS(A,Ad,A) on log scale",5,1004.3437018341616
+"ETS(A,Ad,A) on log scale",6,844.6524596643653
+"ETS(A,Ad,A) on log scale",7,818.86027679289
+"ETS(A,Ad,A) on log scale",8,1291.1004297014244
+"ETS(A,Ad,A) on log scale",9,1102.2314311273292
+"ETS(A,Ad,A) on log scale",10,987.4438658305395
+"ETS(A,Ad,A) on log scale",11,834.9632569419605
+"ETS(A,Ad,A) on log scale",12,968.9172658092606
+"ETS(A,Ad,A) on log scale",13,868.2060553392427
+"ETS(A,Ad,A) on log scale",14,854.4280699667327
+"ETS(A,Ad,A) on log scale",15,1219.0017641714228
+"ETS(A,Ad,A) on log scale",16,1141.7438616282554
+"ETS(A,Ad,A) on log scale",17,962.8384003434458
+"ETS(A,Ad,A) on log scale",18,986.219590606128
+"ETS(A,Ad,A) on log scale",19,1106.8079709565782
+"ETS(A,Ad,A) on log scale",20,923.1769417848907
+"ETS(A,Ad,A) on log scale",21,900.8025709434024
+"ETS(A,Ad,A) on log scale",22,1308.4253279492816
+"ETS(A,Ad,A) on log scale",23,1209.4185839670304
+"ETS(A,Ad,A) on log scale",24,1072.2825477908777
+"ETS(A,Ad,A) on log scale",25,1084.5949372560935
+"ETS(A,Ad,A) on log scale",26,1235.5465065382155
+"ETS(A,Ad,A) on log scale",27,1086.0931736219645
+"ETS(A,Ad,A) on log scale",28,1023.5756268814343
+"ETS(A,Ad,A) on log scale",29,1436.1299625552674
+"ETS(A,Ad,A) on log scale",30,1413.4770262491281
+"ETS(A,Ad,N) on log scale",1,1070.8189724575996
+"ETS(A,Ad,N) on log scale",2,1104.059780886515
+"ETS(A,Ad,N) on log scale",3,919.3560307208342
+"ETS(A,Ad,N) on log scale",4,930.2282915665706
+"ETS(A,Ad,N) on log scale",5,916.7740867512751
+"ETS(A,Ad,N) on log scale",6,885.3710844428072
+"ETS(A,Ad,N) on log scale",7,902.5186275644842
+"ETS(A,Ad,N) on log scale",8,1203.7920533730282
+"ETS(A,Ad,N) on log scale",9,1090.678157049304
+"ETS(A,Ad,N) on log scale",10,971.0200382271814
+"ETS(A,Ad,N) on log scale",11,851.2077707746453
+"ETS(A,Ad,N) on log scale",12,871.5176081422795
+"ETS(A,Ad,N) on log scale",13,898.6382662702554
+"ETS(A,Ad,N) on log scale",14,911.085253680866
+"ETS(A,Ad,N) on log scale",15,1125.5443110954184
+"ETS(A,Ad,N) on log scale",16,1167.8706394953454
+"ETS(A,Ad,N) on log scale",17,943.1607354685889
+"ETS(A,Ad,N) on log scale",18,990.9423675975179
+"ETS(A,Ad,N) on log scale",19,995.3205391600209
+"ETS(A,Ad,N) on log scale",20,941.2099724538559
+"ETS(A,Ad,N) on log scale",21,958.1912195565942
+"ETS(A,Ad,N) on log scale",22,1199.8436171588532
+"ETS(A,Ad,N) on log scale",23,1197.024598571915
+"ETS(A,Ad,N) on log scale",24,1072.7636023131734
+"ETS(A,Ad,N) on log scale",25,1101.9178648520246
+"ETS(A,Ad,N) on log scale",26,1113.8580819671301
+"ETS(A,Ad,N) on log scale",27,1112.0645650301603
+"ETS(A,Ad,N) on log scale",28,1078.2525387046646
+"ETS(A,Ad,N) on log scale",29,1368.0714171665707
+"ETS(A,Ad,N) on log scale",30,1411.1651385861128
+"ETS(A,N,A)",1,987.214155745649
+"ETS(A,N,A)",2,1055.2928920810432
+"ETS(A,N,A)",3,896.4251411430656
+"ETS(A,N,A)",4,880.9700520615792
+"ETS(A,N,A)",5,891.5150829773403
+"ETS(A,N,A)",6,764.1145975368762
+"ETS(A,N,A)",7,782.2475620297831
+"ETS(A,N,A)",8,1135.958118402839
+"ETS(A,N,A)",9,1057.2971228009496
+"ETS(A,N,A)",10,935.0056201790376
+"ETS(A,N,A)",11,817.8449131828133
+"ETS(A,N,A)",12,846.2359567159427
+"ETS(A,N,A)",13,808.975734212646
+"ETS(A,N,A)",14,824.3523358915354
+"ETS(A,N,A)",15,1063.8453793084718
+"ETS(A,N,A)",16,1116.087572659395
+"ETS(A,N,A)",17,924.0431330535737
+"ETS(A,N,A)",18,950.2768523506395
+"ETS(A,N,A)",19,948.315832671105
+"ETS(A,N,A)",20,942.5480596518432
+"ETS(A,N,A)",21,919.9434306391012
+"ETS(A,N,A)",22,1194.9889407292135
+"ETS(A,N,A)",23,1197.568465285569
+"ETS(A,N,A)",24,1044.9705525645413
+"ETS(A,N,A)",25,1066.2046573796697
+"ETS(A,N,A)",26,1082.463954032888
+"ETS(A,N,A)",27,1002.6433541057743
+"ETS(A,N,A)",28,989.8078280245762
+"ETS(A,N,A)",29,1315.6624085235683
+"ETS(A,N,A)",30,1352.540563160492
+"ETS(A,N,N)",1,980.414582055248
+"ETS(A,N,N)",2,1071.496210377433
+"ETS(A,N,N)",3,860.1173278680159
+"ETS(A,N,N)",4,880.6824318091768
+"ETS(A,N,N)",5,841.7104327530699
+"ETS(A,N,N)",6,782.376273928925
+"ETS(A,N,N)",7,810.5387136608769
+"ETS(A,N,N)",8,1131.2899168899714
+"ETS(A,N,N)",9,1092.07227022597
+"ETS(A,N,N)",10,921.9674344145806
+"ETS(A,N,N)",11,822.1858622528048
+"ETS(A,N,N)",12,808.3770469972357
+"ETS(A,N,N)",13,820.1381603664022
+"ETS(A,N,N)",14,845.1065148599457
+"ETS(A,N,N)",15,1052.5080648763837
+"ETS(A,N,N)",16,1181.2930715026505
+"ETS(A,N,N)",17,911.6226776812452
+"ETS(A,N,N)",18,946.7956287575805
+"ETS(A,N,N)",19,889.7833754095695
+"ETS(A,N,N)",20,933.0693264599797
+"ETS(A,N,N)",21,937.5433346628363
+"ETS(A,N,N)",22,1176.2514865795579
+"ETS(A,N,N)",23,1235.7687022826544
+"ETS(A,N,N)",24,1046.4052954197184
+"ETS(A,N,N)",25,1077.2354134758446
+"ETS(A,N,N)",26,1035.294082351494
+"ETS(A,N,N)",27,1002.1498877715062
+"ETS(A,N,N)",28,997.7227566036603
+"ETS(A,N,N)",29,1300.1960931534218
+"ETS(A,N,N)",30,1405.4711835112619
+Naive (last value),1,1009.6888888888889
+Naive (last value),2,1301.2222222222222
+Naive (last value),3,1232.0222222222221
+Naive (last value),4,1210.7555555555555
+Naive (last value),5,1093.5333333333333
+Naive (last value),6,1011.8888888888889
+Naive (last value),7,1027.8666666666666
+Naive (last value),8,1212.111111111111
+Naive (last value),9,1204.4444444444443
+Naive (last value),10,1212.2444444444445
+Naive (last value),11,1047.2
+Naive (last value),12,1043.4
+Naive (last value),13,1036.1777777777777
+Naive (last value),14,1030.6222222222223
+Naive (last value),15,1112.0
+Naive (last value),16,1323.9777777777779
+Naive (last value),17,1246.0
+Naive (last value),18,1251.0222222222221
+Naive (last value),19,993.7777777777778
+Naive (last value),20,1107.7333333333333
+Naive (last value),21,1073.4222222222222
+Naive (last value),22,1247.2
+Naive (last value),23,1493.9777777777779
+Naive (last value),24,1383.0222222222221
+Naive (last value),25,1380.4222222222222
+Naive (last value),26,1179.5555555555557
+Naive (last value),27,1085.1777777777777
+Naive (last value),28,1078.5111111111112
+Naive (last value),29,1301.0444444444445
+Naive (last value),30,1601.1555555555556
+"SARIMA(1,1,1)(0,1,1)7 on log scale",1,1072.9902034240347
+"SARIMA(1,1,1)(0,1,1)7 on log scale",2,1079.4473286688062
+"SARIMA(1,1,1)(0,1,1)7 on log scale",3,991.9600995390957
+"SARIMA(1,1,1)(0,1,1)7 on log scale",4,938.6635381186924
+"SARIMA(1,1,1)(0,1,1)7 on log scale",5,848.7420756970885
+"SARIMA(1,1,1)(0,1,1)7 on log scale",6,728.8538837730299
+"SARIMA(1,1,1)(0,1,1)7 on log scale",7,780.3020434340215
+"SARIMA(1,1,1)(0,1,1)7 on log scale",8,1181.8663048370277
+"SARIMA(1,1,1)(0,1,1)7 on log scale",9,1097.3195494257232
+"SARIMA(1,1,1)(0,1,1)7 on log scale",10,1092.4221519276741
+"SARIMA(1,1,1)(0,1,1)7 on log scale",11,887.3902738357648
+"SARIMA(1,1,1)(0,1,1)7 on log scale",12,812.6409707437376
+"SARIMA(1,1,1)(0,1,1)7 on log scale",13,818.3129067961273
+"SARIMA(1,1,1)(0,1,1)7 on log scale",14,847.162915051793
+"SARIMA(1,1,1)(0,1,1)7 on log scale",15,1131.863581290243
+"SARIMA(1,1,1)(0,1,1)7 on log scale",16,1126.7559070984937
+"SARIMA(1,1,1)(0,1,1)7 on log scale",17,1115.288636322754
+"SARIMA(1,1,1)(0,1,1)7 on log scale",18,1095.555229078097
+"SARIMA(1,1,1)(0,1,1)7 on log scale",19,894.7085376898035
+"SARIMA(1,1,1)(0,1,1)7 on log scale",20,885.302144935339
+"SARIMA(1,1,1)(0,1,1)7 on log scale",21,954.9229515538451
+"SARIMA(1,1,1)(0,1,1)7 on log scale",22,1203.18347473454
+"SARIMA(1,1,1)(0,1,1)7 on log scale",23,1205.1815564254518
+"SARIMA(1,1,1)(0,1,1)7 on log scale",24,1219.4750706765758
+"SARIMA(1,1,1)(0,1,1)7 on log scale",25,1239.5606525037551
+"SARIMA(1,1,1)(0,1,1)7 on log scale",26,1017.25503694261
+"SARIMA(1,1,1)(0,1,1)7 on log scale",27,1052.7054346878092
+"SARIMA(1,1,1)(0,1,1)7 on log scale",28,1101.7729935022192
+"SARIMA(1,1,1)(0,1,1)7 on log scale",29,1385.4937556647853
+"SARIMA(1,1,1)(0,1,1)7 on log scale",30,1390.1208456872348
+"SARIMA(1,1,1)(1,0,1)7 on log scale",1,1011.283689423568
+"SARIMA(1,1,1)(1,0,1)7 on log scale",2,1057.328233741517
+"SARIMA(1,1,1)(1,0,1)7 on log scale",3,868.5359752136729
+"SARIMA(1,1,1)(1,0,1)7 on log scale",4,917.5065210960242
+"SARIMA(1,1,1)(1,0,1)7 on log scale",5,896.4978880998644
+"SARIMA(1,1,1)(1,0,1)7 on log scale",6,905.9996577624516
+"SARIMA(1,1,1)(1,0,1)7 on log scale",7,915.3751804838489
+"SARIMA(1,1,1)(1,0,1)7 on log scale",8,1187.7758403522162
+"SARIMA(1,1,1)(1,0,1)7 on log scale",9,1077.6119074140981
+"SARIMA(1,1,1)(1,0,1)7 on log scale",10,923.477697675144
+"SARIMA(1,1,1)(1,0,1)7 on log scale",11,867.3055124821514
+"SARIMA(1,1,1)(1,0,1)7 on log scale",12,892.4913628021172
+"SARIMA(1,1,1)(1,0,1)7 on log scale",13,925.2572735518995
+"SARIMA(1,1,1)(1,0,1)7 on log scale",14,939.3293606669055
+"SARIMA(1,1,1)(1,0,1)7 on log scale",15,1150.9333531958748
+"SARIMA(1,1,1)(1,0,1)7 on log scale",16,1141.8447690108123
+"SARIMA(1,1,1)(1,0,1)7 on log scale",17,915.1030803022455
+"SARIMA(1,1,1)(1,0,1)7 on log scale",18,989.1235316860636
+"SARIMA(1,1,1)(1,0,1)7 on log scale",19,1007.6086831782003
+"SARIMA(1,1,1)(1,0,1)7 on log scale",20,971.3305744106593
+"SARIMA(1,1,1)(1,0,1)7 on log scale",21,980.8127297778728
+"SARIMA(1,1,1)(1,0,1)7 on log scale",22,1243.765727588684
+"SARIMA(1,1,1)(1,0,1)7 on log scale",23,1223.9425738574666
+"SARIMA(1,1,1)(1,0,1)7 on log scale",24,1075.0034143640378
+"SARIMA(1,1,1)(1,0,1)7 on log scale",25,1132.2352949097674
+"SARIMA(1,1,1)(1,0,1)7 on log scale",26,1138.2468344331733
+"SARIMA(1,1,1)(1,0,1)7 on log scale",27,1159.2841190627678
+"SARIMA(1,1,1)(1,0,1)7 on log scale",28,1103.4068842428446
+"SARIMA(1,1,1)(1,0,1)7 on log scale",29,1381.3576586439865
+"SARIMA(1,1,1)(1,0,1)7 on log scale",30,1393.297418142719
+Seasonal average (last 4 same weekdays),1,1159.1944444444443
+Seasonal average (last 4 same weekdays),2,1141.6833333333334
+Seasonal average (last 4 same weekdays),3,957.8611111111111
+Seasonal average (last 4 same weekdays),4,852.1777777777778
+Seasonal average (last 4 same weekdays),5,819.4611111111111
+Seasonal average (last 4 same weekdays),6,698.7777777777778
+Seasonal average (last 4 same weekdays),7,811.8833333333333
+Seasonal average (last 4 same weekdays),8,1218.0722222222223
+Seasonal average (last 4 same weekdays),9,1326.7611111111112
+Seasonal average (last 4 same weekdays),10,1039.2722222222221
+Seasonal average (last 4 same weekdays),11,902.0666666666667
+Seasonal average (last 4 same weekdays),12,866.0055555555556
+Seasonal average (last 4 same weekdays),13,842.1777777777778
+Seasonal average (last 4 same weekdays),14,886.3055555555555
+Seasonal average (last 4 same weekdays),15,1351.6277777777777
+Seasonal average (last 4 same weekdays),16,1444.338888888889
+Seasonal average (last 4 same weekdays),17,1070.2833333333333
+Seasonal average (last 4 same weekdays),18,983.6777777777778
+Seasonal average (last 4 same weekdays),19,904.7166666666667
+Seasonal average (last 4 same weekdays),20,960.3666666666667
+Seasonal average (last 4 same weekdays),21,1028.45
+Seasonal average (last 4 same weekdays),22,1554.8722222222223
+Seasonal average (last 4 same weekdays),23,1526.161111111111
+Seasonal average (last 4 same weekdays),24,1222.838888888889
+Seasonal average (last 4 same weekdays),25,1092.4888888888888
+Seasonal average (last 4 same weekdays),26,1092.1722222222222
+Seasonal average (last 4 same weekdays),27,1061.4666666666667
+Seasonal average (last 4 same weekdays),28,1164.2722222222221
+Seasonal average (last 4 same weekdays),29,1779.0166666666667
+Seasonal average (last 4 same weekdays),30,1680.95
+Seasonal naive (same weekday last week),1,1436.3555555555556
+Seasonal naive (same weekday last week),2,1381.1555555555556
+Seasonal naive (same weekday last week),3,1147.4666666666667
+Seasonal naive (same weekday last week),4,1184.4666666666667
+Seasonal naive (same weekday last week),5,878.2
+Seasonal naive (same weekday last week),6,719.7777777777778
+Seasonal naive (same weekday last week),7,1027.8666666666666
+Seasonal naive (same weekday last week),8,1373.6666666666667
+Seasonal naive (same weekday last week),9,1385.888888888889
+Seasonal naive (same weekday last week),10,1188.6666666666667
+Seasonal naive (same weekday last week),11,955.4
+Seasonal naive (same weekday last week),12,890.3333333333334
+Seasonal naive (same weekday last week),13,740.4666666666667
+Seasonal naive (same weekday last week),14,1030.6222222222223
+Seasonal naive (same weekday last week),15,1457.4222222222222
+Seasonal naive (same weekday last week),16,1491.1555555555556
+Seasonal naive (same weekday last week),17,1054.2888888888888
+Seasonal naive (same weekday last week),18,1261.0
+Seasonal naive (same weekday last week),19,845.0222222222222
+Seasonal naive (same weekday last week),20,970.5111111111111
+Seasonal naive (same weekday last week),21,1073.4222222222222
+Seasonal naive (same weekday last week),22,1563.2
+Seasonal naive (same weekday last week),23,1551.6888888888889
+Seasonal naive (same weekday last week),24,1293.8444444444444
+Seasonal naive (same weekday last week),25,1134.9333333333334
+Seasonal naive (same weekday last week),26,1092.3111111111111
+Seasonal naive (same weekday last week),27,1006.2666666666667
+Seasonal naive (same weekday last week),28,1078.5111111111112
+Seasonal naive (same weekday last week),29,1669.088888888889
+Seasonal naive (same weekday last week),30,1794.2

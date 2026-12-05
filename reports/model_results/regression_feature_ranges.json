@@ -1,0 +1,105 @@
+{
+  "temp": {
+    "min": 0.02,
+    "p01": 0.12,
+    "median": 0.5,
+    "p99": 0.8844000000000233,
+    "max": 1.0
+  },
+  "hum": {
+    "min": 0.08,
+    "p01": 0.24,
+    "median": 0.63,
+    "p99": 1.0,
+    "max": 1.0
+  },
+  "windspeed": {
+    "min": 0.0,
+    "p01": 0.0,
+    "median": 0.194,
+    "p99": 0.5224,
+    "max": 0.8507
+  },
+  "allowed": {
+    "hr": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "season": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "yr": [
+      0,
+      1
+    ],
+    "mnth": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "holiday": [
+      0,
+      1
+    ],
+    "weekday": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "workingday": [
+      0,
+      1
+    ],
+    "weathersit": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "normalisation_divisors": {
+    "temp": 41.0,
+    "atemp": 50.0,
+    "hum": 100.0,
+    "windspeed": 67.0
+  },
+  "note": "temp, hum, windspeed are normalised (Readme divisors). Weather code 4 has only 3 hourly records."
+}

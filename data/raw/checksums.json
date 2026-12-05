@@ -1,0 +1,14 @@
+{
+  "day.csv": {
+    "sha256": "a6bcf826782d3c0fbfdcbeead17cd0884185a0dafe8ff10cd48a874ee7ba18be",
+    "bytes": 57569
+  },
+  "hour.csv": {
+    "sha256": "e03de4ee4ef4dc376ac6e04bf829673c6269e8eba5c60fa121640fa2f829504f",
+    "bytes": 1156736
+  },
+  "Readme.txt": {
+    "sha256": "b92c8628622948bf0828c43a1b315d1517c3d7fd63654730d0dea379b8e88175",
+    "bytes": 5607
+  }
+}

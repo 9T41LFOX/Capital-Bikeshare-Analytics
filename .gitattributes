@@ -1,0 +1,3 @@
+# Raw data must never be line-ending-converted (it would break checksums).
+data/raw/* -text
+*.csv -text

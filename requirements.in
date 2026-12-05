@@ -1,0 +1,21 @@
+# Direct dependencies. Lower bounds exist only where Phase 0 verified CPython 3.15
+# Windows wheels. Exact pins are generated into requirements.txt by scripts/setup_env.ps1
+# AFTER a successful `python main.py check` (never invented in advance).
+numpy>=2.5.3
+pandas
+scipy
+matplotlib
+seaborn
+plotly
+statsmodels>=0.15.0
+scikit-learn>=1.9.1
+streamlit
+pyarrow>=26.0.0
+joblib
+ipykernel
+nbformat
+pytest
+packaging
+# Transitive dependency (statsmodels -> formulaic -> wrapt). formulaic's specifier allows
+# pre-releases, so pip picked wrapt 2.6.0.dev1. "<2.6" excludes that dev build (PEP 440).
+wrapt<2.6

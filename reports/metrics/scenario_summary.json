@@ -1,0 +1,31 @@
+{
+  "model": "ETS(A,N,N)",
+  "target_coverage": 0.8,
+  "default_buffer": 0.16017308547592024,
+  "n_origins": 45,
+  "n_rows": 1350,
+  "backtest_dates": [
+    "2012-01-28",
+    "2012-12-30"
+  ],
+  "mean_actual": 5988.3533333333335,
+  "sd_actual": 1551.672242311873,
+  "equal_coverage_buffers": {
+    "A1 historical weekday average": 0.85,
+    "A2 same month last year": 1.0,
+    "B forecast-informed": 0.2
+  },
+  "calibration_check": {
+    "buffer_chosen_on_early_origins": 0.23736504449134532,
+    "target_coverage": 0.8,
+    "coverage_on_later_origins": 0.9826086956521739,
+    "n_early_origins": 22,
+    "n_late_origins": 23
+  },
+  "assumptions": {
+    "buffer": "configurable; default = smallest uplift covering the target share of backtest days",
+    "target_coverage": 0.8,
+    "cost_ratio": "configurable assumption (not data); illustrative values 1, 2, 3, 5",
+    "unit": "rentals per day; no fleet, cost or revenue data"
+  }
+}

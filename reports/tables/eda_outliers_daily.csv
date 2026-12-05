@@ -1,0 +1,38 @@
+dteday,cnt,rolling_median,deviation,robust_z,direction,weathersit,holiday,windspeed,hum,n_absent_hours,likely_explanation
+2011-04-16,795,3249.0,-2454.0,-4.2441033942450375,below trend,3,0,0.340808,0.888333,0,adverse weather (weathersit = 3)
+2011-04-22,1683,3744.0,-2061.0,-3.5644242443109304,below trend,2,0,0.219521,0.729583,0,not explained by available variables
+2011-08-27,1115,4484.0,-3369.0,-5.82656248378628,below trend,2,0,0.375617,0.85,6,high wind (top 5% of days)
+2011-09-07,1996,4539.0,-2543.0,-4.3980256444845685,below trend,3,0,0.0970208,0.917083,0,adverse weather (weathersit = 3)
+2011-09-08,1842,4539.0,-2697.0,-4.664363021303532,below trend,3,0,0.192748,0.939565,1,adverse weather (weathersit = 3)
+2011-09-23,2395,4630.0,-2235.0,-3.865350890846642,below trend,2,0,0.0783667,0.9725,0,very high humidity (top 5% of days)
+2011-10-01,2429,4539.0,-2110.0,-3.649167955116964,below trend,2,0,0.292296,0.75375,0,not explained by available variables
+2011-10-12,2416,4456.0,-2040.0,-3.528105511108344,below trend,3,0,0.24815,0.90625,0,adverse weather (weathersit = 3)
+2011-10-29,627,4067.0,-3440.0,-5.949354391280737,below trend,3,0,0.351371,0.8825,0,adverse weather (weathersit = 3)
+2011-12-07,705,3322.0,-2617.0,-4.526005942436538,below trend,3,0,0.266175,0.970417,0,adverse weather (weathersit = 3)
+2012-01-07,4521,2423.0,2098.0,3.628414393286915,above trend,1,0,0.174758,0.531667,0,above-trend day (not explained by available variables)
+2012-01-21,1301,3376.0,-2075.0,-3.5886367331126543,below trend,2,0,0.222642,0.83125,0,not explained by available variables
+2012-02-12,1529,3761.0,-2232.0,-3.8601625003891296,below trend,1,0,0.409212,0.464583,0,high wind (top 5% of days)
+2012-02-29,1834,4154.0,-2320.0,-4.012355287142823,below trend,2,0,0.179117,0.804783,1,not explained by available variables
+2012-03-17,7836,5459.0,2377.0,4.1109347058355565,above trend,2,0,0.110704,0.755833,0,above-trend day (not explained by available variables)
+2012-03-23,8362,6041.0,2321.0,4.01408475062866,above trend,2,0,0.1163,0.694167,0,above-trend day (not explained by available variables)
+2012-03-24,3372,6093.0,-2721.0,-4.7058701449636295,below trend,2,0,0.192783,0.885417,0,very high humidity (top 5% of days)
+2012-04-22,1027,6196.0,-5169.0,-8.939596758293643,below trend,3,0,0.344546,0.835417,0,adverse weather (weathersit = 3)
+2012-04-23,3214,6233.0,-3019.0,-5.221250263743182,below trend,2,0,0.303496,0.766667,0,not explained by available variables
+2012-04-28,4220,6296.0,-2076.0,-3.5903661965984917,below trend,2,0,0.129975,0.489583,0,not explained by available variables
+2012-05-14,2843,6359.0,-3516.0,-6.080793616204382,below trend,2,0,0.212692,0.789583,0,not explained by available variables
+2012-05-21,4359,6591.0,-2232.0,-3.8601625003891296,below trend,2,0,0.233204,0.81125,0,not explained by available variables
+2012-06-01,4127,6998.0,-2871.0,-4.965289667839244,below trend,2,0,0.237563,0.755417,0,not explained by available variables
+2012-06-12,4972,6998.0,-2026.0,-3.5038930223066203,below trend,2,0,0.214546,0.833333,0,not explained by available variables
+2012-07-21,4459,6861.0,-2402.0,-4.154171292981491,below trend,3,0,0.2133,0.865417,0,adverse weather (weathersit = 3)
+2012-08-19,4549,7013.0,-2464.0,-4.261398029103412,below trend,2,0,0.08645,0.711667,0,not explained by available variables
+2012-09-18,4073,7525.0,-3452.0,-5.970107953110786,below trend,2,0,0.357587,0.8725,0,high wind (top 5% of days)
+2012-10-02,4639,7436.0,-2797.0,-4.837309369887274,below trend,3,0,0.104475,0.871667,0,adverse weather (weathersit = 3)
+2012-10-07,3510,7415.0,-3905.0,-6.753554912195139,below trend,2,0,0.141162,0.708333,0,within 3 days of a public holiday
+2012-10-29,22,5992.0,-5970.0,-10.324897010449419,below trend,3,0,0.3582,0.88,23,adverse weather (weathersit = 3)
+2012-10-30,1096,5992.0,-4896.0,-8.467453226660027,below trend,2,0,0.213009,0.825455,13,not explained by available variables
+2012-11-22,2425,5375.0,-2950.0,-5.1019172832204,below trend,1,1,0.0528708,0.580417,0,public holiday
+2012-11-24,2277,5375.0,-3098.0,-5.357877879124339,below trend,1,0,0.376871,0.404583,0,within 3 days of a public holiday
+2012-11-25,2424,5323.0,-2899.0,-5.0137146454426915,below trend,1,0,0.1505,0.468333,0,within 3 days of a public holiday
+2012-12-24,920,3704.5,-2784.5,-4.815691076314306,below trend,2,0,0.0772304,0.791304,1,within 3 days of a public holiday
+2012-12-25,1013,3623.0,-2610.0,-4.513899698035676,below trend,2,1,0.168726,0.734783,1,public holiday
+2012-12-26,441,3359.0,-2918.0,-5.046574451673602,below trend,3,0,0.316546,0.823333,0,adverse weather (weathersit = 3)

@@ -1,0 +1,13 @@
+cd "C:\Users\USER\Documents\Course Material\DABM\BikeSharing\Capital-Bikeshare-Analytics"
+
+$zip = Get-ChildItem -Path $env:USERPROFILE -Filter "phase7-final.zip" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+if ($zip) { Expand-Archive -Path $zip.FullName -DestinationPath . -Force; "Applied: $($zip.FullName)" } else { "zip not found - download it again from the chat" }
+
+Remove-Item -Recurse -Force .pytest_cache -ErrorAction SilentlyContinue
+
+.\.venv\Scripts\python.exe main.py dashboard-check
+
+
+
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe main.py dashboard

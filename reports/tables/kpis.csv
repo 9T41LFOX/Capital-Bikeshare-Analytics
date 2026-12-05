@@ -1,0 +1,14 @@
+kpi_id,name,value,unit,formula,source_columns,n
+kpi_1_avg_daily_rentals,Average Daily Bike Rentals,4504.3488372093025,rentals/day,Average Daily Rentals = Total Daily Rentals / Number of Recorded Days,day.cnt; day.dteday,731
+kpi_2_registered_share,Registered Rental Share,81.16983161735475,% of rentals,Registered Rental Share (%) = (Total Registered Rentals / Total Rentals) x 100,day.registered; day.cnt,731
+kpi_3_peak_hour_demand,Peak-Hour Average Demand,461.45205479452056,rentals/hour,Average Demand at Hour h = Sum of Observed Rentals at Hour h / Number of Observed Records at Hour h; peak = argmax over h,hour.hr; hour.cnt,17379
+total_rentals,Total historical rental volume,3292679.0,rentals,Sum of cnt over all days,,
+total_casual,Total casual rentals,620017.0,rentals,Sum of casual,,
+total_registered,Total registered rentals,2672662.0,rentals,Sum of registered,,
+avg_hourly_observed,Average hourly rentals (observed records),189.46308763450142,rentals/hour,"Sum of cnt / 17,379 observed hourly records",,
+avg_hourly_all_slots,Average hourly rentals (all possible slots),187.68120155038758,rentals/hour,"Sum of cnt / 17,544 possible hourly slots (assumes absent slots = 0 rentals)",,
+avg_weekend_daily,Average weekend demand (Saturday and Sunday),4389.685714285714,rentals/day,Mean daily cnt over 210 weekend days,,
+avg_working_daily,Average working-day demand,4584.82,rentals/day,Mean daily cnt over 500 working days,,
+avg_nonworking_daily,Average non-working-day demand (weekends and holidays),4330.168831168831,rentals/day,Mean daily cnt over 231 non-working days,,
+peak_daily,Peak daily rental demand (2012-09-15),8714.0,rentals/day,Maximum daily cnt,,
+lowest_daily,Lowest daily rental demand (2012-10-29),22.0,rentals/day,Minimum daily cnt,,

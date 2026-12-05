@@ -1,0 +1,1388 @@
+{
+  "passed": 171,
+  "failed": 0,
+  "skipped": 0,
+  "environment": {
+    "python": "3.14.6",
+    "platform": "Windows AMD64",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "statsmodels": "0.15.0",
+    "streamlit": "1.66.1",
+    "plotly": "7.1.0",
+    "matplotlib": "3.11.2",
+    "pytest": "9.2.0"
+  },
+  "checks": [
+    {
+      "category": "Raw data",
+      "name": "day.csv has 731 rows",
+      "status": "PASS",
+      "expected": "731",
+      "actual": "731",
+      "detail": ""
+    },
+    {
+      "category": "Raw data",
+      "name": "hour.csv has 17,379 rows",
+      "status": "PASS",
+      "expected": "17379",
+      "actual": "17379",
+      "detail": ""
+    },
+    {
+      "category": "Raw data",
+      "name": "cnt = casual + registered in every daily row",
+      "status": "PASS",
+      "expected": "True",
+      "actual": "True",
+      "detail": ""
+    },
+    {
+      "category": "Raw data",
+      "name": "cnt = casual + registered in every hourly row",
+      "status": "PASS",
+      "expected": "True",
+      "actual": "True",
+      "detail": ""
+    },
+    {
+      "category": "Raw data",
+      "name": "Daily calendar is complete and consecutive",
+      "status": "PASS",
+      "expected": "2011-01-01..2012-12-31 consecutive",
+      "actual": "2011-01-01..2012-12-31",
+      "detail": ""
+    },
+    {
+      "category": "Raw data",
+      "name": "Absent hourly slots: independent count vs saved file",
+      "status": "PASS",
+      "expected": "165",
+      "actual": "165",
+      "detail": ""
+    },
+    {
+      "category": "Raw data",
+      "name": "Absent slots = 165 (Phase 0 audit)",
+      "status": "PASS",
+      "expected": "165",
+      "actual": "165",
+      "detail": ""
+    },
+    {
+      "category": "Raw data",
+      "name": "Dates with absent slots = 76",
+      "status": "PASS",
+      "expected": "76",
+      "actual": "76",
+      "detail": ""
+    },
+    {
+      "category": "Raw data",
+      "name": "Dates with absent slots vs saved data-quality metrics",
+      "status": "PASS",
+      "expected": "76",
+      "actual": "76",
+      "detail": ""
+    },
+    {
+      "category": "Raw data",
+      "name": "Raw files match their recorded SHA-256 checksums",
+      "status": "PASS",
+      "expected": "all match",
+      "actual": "all match",
+      "detail": ""
+    },
+    {
+      "category": "Raw data",
+      "name": "No date has more than 24 hourly records",
+      "status": "PASS",
+      "expected": "<= 24",
+      "actual": "24",
+      "detail": ""
+    },
+    {
+      "category": "KPIs",
+      "name": "KPI 1: average daily rentals = total / days",
+      "status": "PASS",
+      "expected": "4504.35",
+      "actual": "4504.35",
+      "detail": ""
+    },
+    {
+      "category": "KPIs",
+      "name": "KPI 2: registered share (%) = registered / total x 100",
+      "status": "PASS",
+      "expected": "81.1698",
+      "actual": "81.1698",
+      "detail": ""
+    },
+    {
+      "category": "KPIs",
+      "name": "KPI 3: peak hour",
+      "status": "PASS",
+      "expected": "17",
+      "actual": "17",
+      "detail": ""
+    },
+    {
+      "category": "KPIs",
+      "name": "KPI 3: peak-hour average demand",
+      "status": "PASS",
+      "expected": "461.452",
+      "actual": "461.452",
+      "detail": ""
+    },
+    {
+      "category": "KPIs",
+      "name": "KPI 3: observed records at the peak hour",
+      "status": "PASS",
+      "expected": "730",
+      "actual": "730",
+      "detail": ""
+    },
+    {
+      "category": "KPIs",
+      "name": "Supporting metric: total_rentals",
+      "status": "PASS",
+      "expected": "3.29268e+06",
+      "actual": "3.29268e+06",
+      "detail": ""
+    },
+    {
+      "category": "KPIs",
+      "name": "Supporting metric: total_casual",
+      "status": "PASS",
+      "expected": "620017",
+      "actual": "620017",
+      "detail": ""
+    },
+    {
+      "category": "KPIs",
+      "name": "Supporting metric: total_registered",
+      "status": "PASS",
+      "expected": "2.67266e+06",
+      "actual": "2.67266e+06",
+      "detail": ""
+    },
+    {
+      "category": "KPIs",
+      "name": "Supporting metric: avg_hourly_observed",
+      "status": "PASS",
+      "expected": "189.463",
+      "actual": "189.463",
+      "detail": ""
+    },
+    {
+      "category": "KPIs",
+      "name": "Supporting metric: avg_hourly_all_slots",
+      "status": "PASS",
+      "expected": "187.681",
+      "actual": "187.681",
+      "detail": ""
+    },
+    {
+      "category": "KPIs",
+      "name": "Supporting metric: avg_weekend_daily",
+      "status": "PASS",
+      "expected": "4389.69",
+      "actual": "4389.69",
+      "detail": ""
+    },
+    {
+      "category": "KPIs",
+      "name": "Supporting metric: avg_working_daily",
+      "status": "PASS",
+      "expected": "4584.82",
+      "actual": "4584.82",
+      "detail": ""
+    },
+    {
+      "category": "KPIs",
+      "name": "Supporting metric: avg_nonworking_daily",
+      "status": "PASS",
+      "expected": "4330.17",
+      "actual": "4330.17",
+      "detail": ""
+    },
+    {
+      "category": "KPIs",
+      "name": "Supporting metric: peak_daily",
+      "status": "PASS",
+      "expected": "8714",
+      "actual": "8714",
+      "detail": ""
+    },
+    {
+      "category": "KPIs",
+      "name": "Supporting metric: lowest_daily",
+      "status": "PASS",
+      "expected": "22",
+      "actual": "22",
+      "detail": ""
+    },
+    {
+      "category": "KPIs",
+      "name": "Peak and lowest day dates are labelled correctly",
+      "status": "PASS",
+      "expected": "2012-09-15, 2012-10-29",
+      "actual": "Peak daily rental demand (2012-09-15) | Lowest daily rental demand (2012-10-29)",
+      "detail": ""
+    },
+    {
+      "category": "Statistics",
+      "name": "Descriptive: daily rentals mean",
+      "status": "PASS",
+      "expected": "4504.35",
+      "actual": "4504.35",
+      "detail": ""
+    },
+    {
+      "category": "Statistics",
+      "name": "Descriptive: daily rentals standard deviation (n-1)",
+      "status": "PASS",
+      "expected": "1937.21",
+      "actual": "1937.21",
+      "detail": ""
+    },
+    {
+      "category": "Statistics",
+      "name": "Descriptive: daily rentals median",
+      "status": "PASS",
+      "expected": "4548",
+      "actual": "4548",
+      "detail": ""
+    },
+    {
+      "category": "Statistics",
+      "name": "Descriptive: daily rentals Q1",
+      "status": "PASS",
+      "expected": "3152",
+      "actual": "3152",
+      "detail": ""
+    },
+    {
+      "category": "Statistics",
+      "name": "Descriptive: daily rentals Q3",
+      "status": "PASS",
+      "expected": "5956",
+      "actual": "5956",
+      "detail": ""
+    },
+    {
+      "category": "Statistics",
+      "name": "Descriptive: daily rentals minimum",
+      "status": "PASS",
+      "expected": "22",
+      "actual": "22",
+      "detail": ""
+    },
+    {
+      "category": "Statistics",
+      "name": "Descriptive: daily rentals maximum",
+      "status": "PASS",
+      "expected": "8714",
+      "actual": "8714",
+      "detail": ""
+    },
+    {
+      "category": "Statistics",
+      "name": "Descriptive: daily rentals skewness",
+      "status": "PASS",
+      "expected": "-0.0473528",
+      "actual": "-0.0473528",
+      "detail": ""
+    },
+    {
+      "category": "Statistics",
+      "name": "Descriptive: daily rentals excess kurtosis",
+      "status": "PASS",
+      "expected": "-0.811922",
+      "actual": "-0.811922",
+      "detail": ""
+    },
+    {
+      "category": "Statistics",
+      "name": "T1 Welch t-test p-value (working vs non-working days)",
+      "status": "PASS",
+      "expected": "0.110057",
+      "actual": "0.110057",
+      "detail": ""
+    },
+    {
+      "category": "Statistics",
+      "name": "T1 Cohen's d",
+      "status": "PASS",
+      "expected": "0.131609",
+      "actual": "0.131609",
+      "detail": ""
+    },
+    {
+      "category": "Statistics",
+      "name": "T1 difference of means",
+      "status": "PASS",
+      "expected": "254.651",
+      "actual": "254.651",
+      "detail": ""
+    },
+    {
+      "category": "Statistics",
+      "name": "T2 Kruskal-Wallis H (weather situation)",
+      "status": "PASS",
+      "expected": "67.1752",
+      "actual": "67.1752",
+      "detail": ""
+    },
+    {
+      "category": "Statistics",
+      "name": "T2 Kruskal-Wallis p-value",
+      "status": "PASS",
+      "expected": "2.58875e-15",
+      "actual": "2.58875e-15",
+      "detail": ""
+    },
+    {
+      "category": "Statistics",
+      "name": "T2 epsilon-squared = H(N+1)/(N^2-1)",
+      "status": "PASS",
+      "expected": "0.0920208",
+      "actual": "0.0920208",
+      "detail": ""
+    },
+    {
+      "category": "Statistics",
+      "name": "T3 classical ANOVA F (season)",
+      "status": "PASS",
+      "expected": "128.77",
+      "actual": "128.77",
+      "detail": ""
+    },
+    {
+      "category": "Statistics",
+      "name": "T3 classical ANOVA p-value",
+      "status": "PASS",
+      "expected": "6.72039e-67",
+      "actual": "6.72039e-67",
+      "detail": ""
+    },
+    {
+      "category": "Statistics",
+      "name": "T3 eta-squared",
+      "status": "PASS",
+      "expected": "0.346992",
+      "actual": "0.346992",
+      "detail": ""
+    },
+    {
+      "category": "Statistics",
+      "name": "T3 Kruskal-Wallis H cross-check",
+      "status": "PASS",
+      "expected": "250.934",
+      "actual": "250.934",
+      "detail": ""
+    },
+    {
+      "category": "Statistics",
+      "name": "T4a Pearson r (temperature vs daily rentals)",
+      "status": "PASS",
+      "expected": "0.627494",
+      "actual": "0.627494",
+      "detail": ""
+    },
+    {
+      "category": "Statistics",
+      "name": "T4a Fisher-z 95% CI lower bound",
+      "status": "PASS",
+      "expected": "0.581437",
+      "actual": "0.581437",
+      "detail": ""
+    },
+    {
+      "category": "Statistics",
+      "name": "T4a Spearman rho",
+      "status": "PASS",
+      "expected": "0.622034",
+      "actual": "0.622034",
+      "detail": ""
+    },
+    {
+      "category": "Statistics",
+      "name": "T4b Pearson r (temperature vs daily rentals)",
+      "status": "PASS",
+      "expected": "0.771214",
+      "actual": "0.771214",
+      "detail": ""
+    },
+    {
+      "category": "Statistics",
+      "name": "T4b Fisher-z 95% CI lower bound",
+      "status": "PASS",
+      "expected": "0.726041",
+      "actual": "0.726041",
+      "detail": ""
+    },
+    {
+      "category": "Statistics",
+      "name": "T4b Spearman rho",
+      "status": "PASS",
+      "expected": "0.762291",
+      "actual": "0.762291",
+      "detail": ""
+    },
+    {
+      "category": "Statistics",
+      "name": "T4c Pearson r (temperature vs daily rentals)",
+      "status": "PASS",
+      "expected": "0.713793",
+      "actual": "0.713793",
+      "detail": ""
+    },
+    {
+      "category": "Statistics",
+      "name": "T4c Fisher-z 95% CI lower bound",
+      "status": "PASS",
+      "expected": "0.659543",
+      "actual": "0.659543",
+      "detail": ""
+    },
+    {
+      "category": "Statistics",
+      "name": "T4c Spearman rho",
+      "status": "PASS",
+      "expected": "0.700104",
+      "actual": "0.700104",
+      "detail": ""
+    },
+    {
+      "category": "Statistics",
+      "name": "T5 growth 2012 vs 2011 (%)",
+      "status": "PASS",
+      "expected": "64.4253",
+      "actual": "64.4253",
+      "detail": ""
+    },
+    {
+      "category": "Statistics",
+      "name": "T5 Welch p-value (2012 vs 2011)",
+      "status": "PASS",
+      "expected": "1.04844e-62",
+      "actual": "1.04844e-62",
+      "detail": ""
+    },
+    {
+      "category": "Statistics",
+      "name": "T6 difference in registered share (percentage points)",
+      "status": "PASS",
+      "expected": "16.799",
+      "actual": "16.799",
+      "detail": ""
+    },
+    {
+      "category": "Statistics",
+      "name": "T6 Welch p-value",
+      "status": "PASS",
+      "expected": "9.55455e-68",
+      "actual": "9.55455e-68",
+      "detail": ""
+    },
+    {
+      "category": "Statistics",
+      "name": "Holm-adjusted p-values across all tests",
+      "status": "PASS",
+      "expected": "Holm-adjusted p-values",
+      "actual": "match",
+      "detail": ""
+    },
+    {
+      "category": "Statistics",
+      "name": "Every decision uses the 0.05 significance level",
+      "status": "PASS",
+      "expected": "True",
+      "actual": "True",
+      "detail": ""
+    },
+    {
+      "category": "Regression",
+      "name": "No leakage: features exclude cnt, casual, registered, instant, dteday and atemp",
+      "status": "PASS",
+      "expected": "no forbidden feature",
+      "actual": "none",
+      "detail": ""
+    },
+    {
+      "category": "Regression",
+      "name": "The target variable is cnt",
+      "status": "PASS",
+      "expected": "cnt",
+      "actual": "cnt",
+      "detail": ""
+    },
+    {
+      "category": "Regression",
+      "name": "Training rows: independent count vs saved",
+      "status": "PASS",
+      "expected": "14491",
+      "actual": "14491",
+      "detail": ""
+    },
+    {
+      "category": "Regression",
+      "name": "Hold-out rows: independent count vs saved",
+      "status": "PASS",
+      "expected": "2888",
+      "actual": "2888",
+      "detail": ""
+    },
+    {
+      "category": "Regression",
+      "name": "Chronological split: training ends before the hold-out starts",
+      "status": "PASS",
+      "expected": "< 2012-09-01",
+      "actual": "2012-08-31",
+      "detail": ""
+    },
+    {
+      "category": "Regression",
+      "name": "Hold-out predictions span exactly 2012-09-01 to 2012-12-31",
+      "status": "PASS",
+      "expected": "2012-09-01..2012-12-31, in time order",
+      "actual": "2012-09-01..2012-12-31",
+      "detail": ""
+    },
+    {
+      "category": "Regression",
+      "name": "Hold-out MAE recomputed from saved predictions",
+      "status": "PASS",
+      "expected": "43.3021",
+      "actual": "43.3021",
+      "detail": ""
+    },
+    {
+      "category": "Regression",
+      "name": "Hold-out RMSE recomputed from saved predictions",
+      "status": "PASS",
+      "expected": "67.0546",
+      "actual": "67.0546",
+      "detail": ""
+    },
+    {
+      "category": "Regression",
+      "name": "Hold-out R2 recomputed from saved predictions",
+      "status": "PASS",
+      "expected": "0.905103",
+      "actual": "0.905103",
+      "detail": ""
+    },
+    {
+      "category": "Regression",
+      "name": "Hold-out WAPE recomputed from saved predictions",
+      "status": "PASS",
+      "expected": "0.180251",
+      "actual": "0.180251",
+      "detail": ""
+    },
+    {
+      "category": "Regression",
+      "name": "Hold-out BIAS recomputed from saved predictions",
+      "status": "PASS",
+      "expected": "-22.8325",
+      "actual": "-22.8325",
+      "detail": ""
+    },
+    {
+      "category": "Regression",
+      "name": "Hold-out MEDIAN_AE recomputed from saved predictions",
+      "status": "PASS",
+      "expected": "24.7367",
+      "actual": "24.7367",
+      "detail": ""
+    },
+    {
+      "category": "Regression",
+      "name": "Hold-out RMSE excluding the event window",
+      "status": "PASS",
+      "expected": "66.7196",
+      "actual": "66.7196",
+      "detail": ""
+    },
+    {
+      "category": "Regression",
+      "name": "Rows excluded for the event window",
+      "status": "PASS",
+      "expected": "12",
+      "actual": "12",
+      "detail": ""
+    },
+    {
+      "category": "Regression",
+      "name": "Reloaded model reproduces every saved hold-out prediction",
+      "status": "PASS",
+      "expected": "saved predictions",
+      "actual": "max difference 0.00e+00",
+      "detail": "model reloaded from disk and applied to raw hold-out rows"
+    },
+    {
+      "category": "Regression",
+      "name": "Selected model beats the best baseline on the hold-out (RMSE)",
+      "status": "PASS",
+      "expected": "< 138.5",
+      "actual": "67.1",
+      "detail": ""
+    },
+    {
+      "category": "Regression",
+      "name": "Model-selection rule re-applied to the saved cross-validation results",
+      "status": "PASS",
+      "expected": "HistGradientBoosting (Poisson loss)",
+      "actual": "HistGradientBoosting (Poisson loss)",
+      "detail": "simplest model within 5% of the best cross-validation RMSE"
+    },
+    {
+      "category": "Regression",
+      "name": "Selection used cross-validation windows that all end inside the training period",
+      "status": "PASS",
+      "expected": "True",
+      "actual": "True",
+      "detail": ""
+    },
+    {
+      "category": "Regression",
+      "name": "Feature importance covers every model input",
+      "status": "PASS",
+      "expected": "['holiday', 'hr', 'hum', 'mnth', 'season', 'temp', 'weathersit', 'weekday', 'windspeed', 'workingday', 'yr']",
+      "actual": "['holiday', 'hr', 'hum', 'mnth', 'season', 'temp', 'weathersit', 'weekday', 'windspeed', 'workingday', 'yr']",
+      "detail": ""
+    },
+    {
+      "category": "Regression",
+      "name": "Deployed model was refit on data through 2012-12-31",
+      "status": "PASS",
+      "expected": "2012-12-31",
+      "actual": "2012-12-31",
+      "detail": ""
+    },
+    {
+      "category": "Forecasting",
+      "name": "Daily series has 731 consecutive days",
+      "status": "PASS",
+      "expected": "731",
+      "actual": "731",
+      "detail": ""
+    },
+    {
+      "category": "Forecasting",
+      "name": "Every validation 'actual' equals the observed demand on that date",
+      "status": "PASS",
+      "expected": "True",
+      "actual": "True",
+      "detail": "14,850 validation rows"
+    },
+    {
+      "category": "Forecasting",
+      "name": "No leakage: every forecast is made from data that ends before the forecast date",
+      "status": "PASS",
+      "expected": "True",
+      "actual": "True",
+      "detail": ""
+    },
+    {
+      "category": "Forecasting",
+      "name": "Days ahead (h) equals the gap between forecast date and training end",
+      "status": "PASS",
+      "expected": "True",
+      "actual": "True",
+      "detail": ""
+    },
+    {
+      "category": "Forecasting",
+      "name": "Training end matches the origin index in the observed series",
+      "status": "PASS",
+      "expected": "True",
+      "actual": "True",
+      "detail": ""
+    },
+    {
+      "category": "Forecasting",
+      "name": "Walk-forward origins are exactly one week apart",
+      "status": "PASS",
+      "expected": "{7}",
+      "actual": "{np.int64(7)}",
+      "detail": ""
+    },
+    {
+      "category": "Forecasting",
+      "name": "Validation never overlaps the projection period",
+      "status": "PASS",
+      "expected": "<= 2012-12-31",
+      "actual": "2012-12-30",
+      "detail": ""
+    },
+    {
+      "category": "Forecasting",
+      "name": "MAE recomputed (ETS(A,N,N), 7-day)",
+      "status": "PASS",
+      "expected": "889.619",
+      "actual": "889.619",
+      "detail": ""
+    },
+    {
+      "category": "Forecasting",
+      "name": "RMSE recomputed (ETS(A,N,N), 7-day)",
+      "status": "PASS",
+      "expected": "1245",
+      "actual": "1245",
+      "detail": ""
+    },
+    {
+      "category": "Forecasting",
+      "name": "MASE recomputed (ETS(A,N,N), 7-day)",
+      "status": "PASS",
+      "expected": "1.06378",
+      "actual": "1.06378",
+      "detail": ""
+    },
+    {
+      "category": "Forecasting",
+      "name": "MAE recomputed (ETS(A,N,N), 14-day)",
+      "status": "PASS",
+      "expected": "904.891",
+      "actual": "904.891",
+      "detail": ""
+    },
+    {
+      "category": "Forecasting",
+      "name": "RMSE recomputed (ETS(A,N,N), 14-day)",
+      "status": "PASS",
+      "expected": "1260.2",
+      "actual": "1260.2",
+      "detail": ""
+    },
+    {
+      "category": "Forecasting",
+      "name": "MASE recomputed (ETS(A,N,N), 14-day)",
+      "status": "PASS",
+      "expected": "1.0814",
+      "actual": "1.0814",
+      "detail": ""
+    },
+    {
+      "category": "Forecasting",
+      "name": "MAE recomputed (ETS(A,N,N), 30-day)",
+      "status": "PASS",
+      "expected": "993.253",
+      "actual": "993.253",
+      "detail": ""
+    },
+    {
+      "category": "Forecasting",
+      "name": "RMSE recomputed (ETS(A,N,N), 30-day)",
+      "status": "PASS",
+      "expected": "1372.27",
+      "actual": "1372.27",
+      "detail": ""
+    },
+    {
+      "category": "Forecasting",
+      "name": "MASE recomputed (ETS(A,N,N), 30-day)",
+      "status": "PASS",
+      "expected": "1.18911",
+      "actual": "1.18911",
+      "detail": ""
+    },
+    {
+      "category": "Forecasting",
+      "name": "MAE recomputed (Seasonal naive (same weekday, 7-day)",
+      "status": "PASS",
+      "expected": "1110.76",
+      "actual": "1110.76",
+      "detail": ""
+    },
+    {
+      "category": "Forecasting",
+      "name": "RMSE recomputed (Seasonal naive (same weekday, 7-day)",
+      "status": "PASS",
+      "expected": "1566.63",
+      "actual": "1566.63",
+      "detail": ""
+    },
+    {
+      "category": "Forecasting",
+      "name": "MASE recomputed (Seasonal naive (same weekday, 7-day)",
+      "status": "PASS",
+      "expected": "1.32261",
+      "actual": "1.32261",
+      "detail": ""
+    },
+    {
+      "category": "Forecasting",
+      "name": "MAE recomputed (Seasonal naive (same weekday, 14-day)",
+      "status": "PASS",
+      "expected": "1095.74",
+      "actual": "1095.74",
+      "detail": ""
+    },
+    {
+      "category": "Forecasting",
+      "name": "RMSE recomputed (Seasonal naive (same weekday, 14-day)",
+      "status": "PASS",
+      "expected": "1564.17",
+      "actual": "1564.17",
+      "detail": ""
+    },
+    {
+      "category": "Forecasting",
+      "name": "MASE recomputed (Seasonal naive (same weekday, 14-day)",
+      "status": "PASS",
+      "expected": "1.30627",
+      "actual": "1.30627",
+      "detail": ""
+    },
+    {
+      "category": "Forecasting",
+      "name": "MAE recomputed (Seasonal naive (same weekday, 30-day)",
+      "status": "PASS",
+      "expected": "1189.24",
+      "actual": "1189.24",
+      "detail": ""
+    },
+    {
+      "category": "Forecasting",
+      "name": "RMSE recomputed (Seasonal naive (same weekday, 30-day)",
+      "status": "PASS",
+      "expected": "1659.78",
+      "actual": "1659.78",
+      "detail": ""
+    },
+    {
+      "category": "Forecasting",
+      "name": "MASE recomputed (Seasonal naive (same weekday, 30-day)",
+      "status": "PASS",
+      "expected": "1.42041",
+      "actual": "1.42041",
+      "detail": ""
+    },
+    {
+      "category": "Forecasting",
+      "name": "Model-selection rule re-applied to the saved comparison table",
+      "status": "PASS",
+      "expected": "ETS(A,N,N)",
+      "actual": "ETS(A,N,N)",
+      "detail": "simplest model within 5% of the best average MASE"
+    },
+    {
+      "category": "Forecasting",
+      "name": "95% interval coverage recomputed for the selected model",
+      "status": "PASS",
+      "expected": "0.896296",
+      "actual": "0.896296",
+      "detail": "share of actual days inside the nominal 95% interval"
+    },
+    {
+      "category": "Forecasting",
+      "name": "Calibrated 80% band (days 1-7) recomputed from backtest errors",
+      "status": "PASS",
+      "expected": "[-0.2861, 0.1911]",
+      "actual": "[-0.2861, 0.1911]",
+      "detail": "log(actual / forecast) quantiles, days 1-7"
+    },
+    {
+      "category": "Forecasting",
+      "name": "Projection has 30 consecutive days starting the day after the last observation",
+      "status": "PASS",
+      "expected": "2013-01-01 + 30 days",
+      "actual": "2013-01-01 + 30 days",
+      "detail": ""
+    },
+    {
+      "category": "Forecasting",
+      "name": "Projection values are positive and calibrated bands bracket the forecast",
+      "status": "PASS",
+      "expected": "True",
+      "actual": "True",
+      "detail": ""
+    },
+    {
+      "category": "Forecasting",
+      "name": "The 95% band contains the 80% band on every projected day",
+      "status": "PASS",
+      "expected": "True",
+      "actual": "True",
+      "detail": ""
+    },
+    {
+      "category": "Forecasting",
+      "name": "Projection is labelled as model-generated, not real-time demand",
+      "status": "PASS",
+      "expected": "True",
+      "actual": "True",
+      "detail": ""
+    },
+    {
+      "category": "Forecasting",
+      "name": "Projection uses the selected model",
+      "status": "PASS",
+      "expected": "ETS(A,N,N)",
+      "actual": "ETS(A,N,N)",
+      "detail": ""
+    },
+    {
+      "category": "Sensitivity",
+      "name": "Season 1: baseline daily demand recomputed with the saved model",
+      "status": "PASS",
+      "expected": "4078.18",
+      "actual": "4078.18",
+      "detail": ""
+    },
+    {
+      "category": "Sensitivity",
+      "name": "Season 1, Temperature -5 C: % change recomputed independently",
+      "status": "PASS",
+      "expected": "-21.848",
+      "actual": "-21.848",
+      "detail": ""
+    },
+    {
+      "category": "Sensitivity",
+      "name": "Season 1, Temperature +5 C: % change recomputed independently",
+      "status": "PASS",
+      "expected": "22.8034",
+      "actual": "22.8034",
+      "detail": ""
+    },
+    {
+      "category": "Sensitivity",
+      "name": "Season 1, Humidity -20 pp: % change recomputed independently",
+      "status": "PASS",
+      "expected": "-1.98683",
+      "actual": "-1.98683",
+      "detail": ""
+    },
+    {
+      "category": "Sensitivity",
+      "name": "Season 1, Humidity +20 pp: % change recomputed independently",
+      "status": "PASS",
+      "expected": "-0.23918",
+      "actual": "-0.23918",
+      "detail": ""
+    },
+    {
+      "category": "Sensitivity",
+      "name": "Season 1, Weather: mist/cloudy (code 2): % change recomputed independently",
+      "status": "PASS",
+      "expected": "-3.18792",
+      "actual": "-3.18792",
+      "detail": ""
+    },
+    {
+      "category": "Sensitivity",
+      "name": "Season 1, Weather: light snow/rain (code 3): % change recomputed independently",
+      "status": "PASS",
+      "expected": "-27.7959",
+      "actual": "-27.7959",
+      "detail": ""
+    },
+    {
+      "category": "Sensitivity",
+      "name": "Season 1, Adverse (-5 C, +20 pp, code 3): % change recomputed independently",
+      "status": "PASS",
+      "expected": "-40.8745",
+      "actual": "-40.8745",
+      "detail": ""
+    },
+    {
+      "category": "Sensitivity",
+      "name": "Season 3: baseline daily demand recomputed with the saved model",
+      "status": "PASS",
+      "expected": "7388.8",
+      "actual": "7388.8",
+      "detail": ""
+    },
+    {
+      "category": "Sensitivity",
+      "name": "Season 3, Temperature -5 C: % change recomputed independently",
+      "status": "PASS",
+      "expected": "1.68991",
+      "actual": "1.68991",
+      "detail": ""
+    },
+    {
+      "category": "Sensitivity",
+      "name": "Season 3, Temperature +5 C: % change recomputed independently",
+      "status": "PASS",
+      "expected": "-13.4301",
+      "actual": "-13.4301",
+      "detail": ""
+    },
+    {
+      "category": "Sensitivity",
+      "name": "Season 3, Humidity -20 pp: % change recomputed independently",
+      "status": "PASS",
+      "expected": "3.64894",
+      "actual": "3.64894",
+      "detail": ""
+    },
+    {
+      "category": "Sensitivity",
+      "name": "Season 3, Humidity +20 pp: % change recomputed independently",
+      "status": "PASS",
+      "expected": "-6.93141",
+      "actual": "-6.93141",
+      "detail": ""
+    },
+    {
+      "category": "Sensitivity",
+      "name": "Season 3, Weather: mist/cloudy (code 2): % change recomputed independently",
+      "status": "PASS",
+      "expected": "-2.63803",
+      "actual": "-2.63803",
+      "detail": ""
+    },
+    {
+      "category": "Sensitivity",
+      "name": "Season 3, Weather: light snow/rain (code 3): % change recomputed independently",
+      "status": "PASS",
+      "expected": "-17.6947",
+      "actual": "-17.6947",
+      "detail": ""
+    },
+    {
+      "category": "Sensitivity",
+      "name": "Season 3, Adverse (-5 C, +20 pp, code 3): % change recomputed independently",
+      "status": "PASS",
+      "expected": "-29.1108",
+      "actual": "-29.1108",
+      "detail": ""
+    },
+    {
+      "category": "Sensitivity",
+      "name": "Baseline scenario changes nothing in every season",
+      "status": "PASS",
+      "expected": "True",
+      "actual": "True",
+      "detail": ""
+    },
+    {
+      "category": "Sensitivity",
+      "name": "Table arithmetic: absolute and percentage change match the daily totals",
+      "status": "PASS",
+      "expected": "True",
+      "actual": "True",
+      "detail": ""
+    },
+    {
+      "category": "Sensitivity",
+      "name": "Weather code 3 lowers modelled demand in every season",
+      "status": "PASS",
+      "expected": "True",
+      "actual": "True",
+      "detail": ""
+    },
+    {
+      "category": "Sensitivity",
+      "name": "Two-parameter grid (grid_temp_weather): the unchanged cell is 0%",
+      "status": "PASS",
+      "expected": "0",
+      "actual": "0",
+      "detail": ""
+    },
+    {
+      "category": "Sensitivity",
+      "name": "Two-parameter grid (grid_temp_humidity): the unchanged cell is 0%",
+      "status": "PASS",
+      "expected": "0",
+      "actual": "0",
+      "detail": ""
+    },
+    {
+      "category": "Sensitivity",
+      "name": "The saved 'clipped' flag matches an independent range check (all 48 scenarios)",
+      "status": "PASS",
+      "expected": "saved 'clipped' flags match",
+      "actual": "all match",
+      "detail": "48 season-scenario combinations; a flag marks inputs pushed outside the training range"
+    },
+    {
+      "category": "Sensitivity",
+      "name": "All 12 scenarios exist for each of the 4 seasons",
+      "status": "PASS",
+      "expected": "48",
+      "actual": "48",
+      "detail": ""
+    },
+    {
+      "category": "Business scenarios",
+      "name": "Plans use only data available at each origin (training end before the planned day)",
+      "status": "PASS",
+      "expected": "True",
+      "actual": "True",
+      "detail": ""
+    },
+    {
+      "category": "Business scenarios",
+      "name": "Backtest rows: independent count vs saved",
+      "status": "PASS",
+      "expected": "1350",
+      "actual": "1350",
+      "detail": ""
+    },
+    {
+      "category": "Business scenarios",
+      "name": "Default buffer = quantile of (actual / forecast - 1) at the coverage target",
+      "status": "PASS",
+      "expected": "0.160173",
+      "actual": "0.160173",
+      "detail": ""
+    },
+    {
+      "category": "Business scenarios",
+      "name": "A1 coverage recomputed (buffer 0%)",
+      "status": "PASS",
+      "expected": "0.0918519",
+      "actual": "0.0918519",
+      "detail": ""
+    },
+    {
+      "category": "Business scenarios",
+      "name": "A1 peak_day_coverage recomputed (buffer 0%)",
+      "status": "PASS",
+      "expected": "0",
+      "actual": "0",
+      "detail": ""
+    },
+    {
+      "category": "Business scenarios",
+      "name": "A1 mean_shortfall recomputed (buffer 0%)",
+      "status": "PASS",
+      "expected": "2148.02",
+      "actual": "2148.02",
+      "detail": ""
+    },
+    {
+      "category": "Business scenarios",
+      "name": "A1 mean_excess recomputed (buffer 0%)",
+      "status": "PASS",
+      "expected": "115.786",
+      "actual": "115.786",
+      "detail": ""
+    },
+    {
+      "category": "Business scenarios",
+      "name": "A1 mean_plan recomputed (buffer 0%)",
+      "status": "PASS",
+      "expected": "3956.12",
+      "actual": "3956.12",
+      "detail": ""
+    },
+    {
+      "category": "Business scenarios",
+      "name": "A2 coverage recomputed (buffer 0%)",
+      "status": "PASS",
+      "expected": "0.0488889",
+      "actual": "0.0488889",
+      "detail": ""
+    },
+    {
+      "category": "Business scenarios",
+      "name": "A2 peak_day_coverage recomputed (buffer 0%)",
+      "status": "PASS",
+      "expected": "0",
+      "actual": "0",
+      "detail": ""
+    },
+    {
+      "category": "Business scenarios",
+      "name": "A2 mean_shortfall recomputed (buffer 0%)",
+      "status": "PASS",
+      "expected": "2371.07",
+      "actual": "2371.07",
+      "detail": ""
+    },
+    {
+      "category": "Business scenarios",
+      "name": "A2 mean_excess recomputed (buffer 0%)",
+      "status": "PASS",
+      "expected": "58.5494",
+      "actual": "58.5494",
+      "detail": ""
+    },
+    {
+      "category": "Business scenarios",
+      "name": "A2 mean_plan recomputed (buffer 0%)",
+      "status": "PASS",
+      "expected": "3675.83",
+      "actual": "3675.83",
+      "detail": ""
+    },
+    {
+      "category": "Business scenarios",
+      "name": "B  coverage recomputed (buffer 16%)",
+      "status": "PASS",
+      "expected": "0.8",
+      "actual": "0.8",
+      "detail": ""
+    },
+    {
+      "category": "Business scenarios",
+      "name": "B  peak_day_coverage recomputed (buffer 16%)",
+      "status": "PASS",
+      "expected": "0.630996",
+      "actual": "0.630996",
+      "detail": ""
+    },
+    {
+      "category": "Business scenarios",
+      "name": "B  mean_shortfall recomputed (buffer 16%)",
+      "status": "PASS",
+      "expected": "141.85",
+      "actual": "141.85",
+      "detail": ""
+    },
+    {
+      "category": "Business scenarios",
+      "name": "B  mean_excess recomputed (buffer 16%)",
+      "status": "PASS",
+      "expected": "1142.35",
+      "actual": "1142.35",
+      "detail": ""
+    },
+    {
+      "category": "Business scenarios",
+      "name": "B  mean_plan recomputed (buffer 16%)",
+      "status": "PASS",
+      "expected": "6988.85",
+      "actual": "6988.85",
+      "detail": ""
+    },
+    {
+      "category": "Business scenarios",
+      "name": "Required buffers reach their coverage target and are the smallest that do",
+      "status": "PASS",
+      "expected": "every buffer reaches its target and is the smallest on the 5% grid",
+      "actual": "all consistent",
+      "detail": "8 strategy-target pairs"
+    },
+    {
+      "category": "Dashboard",
+      "name": "All saved results the dashboard reads are present",
+      "status": "PASS",
+      "expected": "all saved results present",
+      "actual": "all present",
+      "detail": ""
+    },
+    {
+      "category": "Dashboard",
+      "name": "Every chart is built from saved results and passes the structural check",
+      "status": "PASS",
+      "expected": "34 charts with valid structure",
+      "actual": "34 valid",
+      "detail": ""
+    },
+    {
+      "category": "Dashboard",
+      "name": "Plotly itself accepts every chart specification",
+      "status": "PASS",
+      "expected": "34 charts accepted by Plotly",
+      "actual": "34 accepted",
+      "detail": ""
+    },
+    {
+      "category": "Dashboard",
+      "name": "Page 'overview' renders without errors",
+      "status": "PASS",
+      "expected": "page renders without error",
+      "actual": "no error",
+      "detail": "1 charts, 3 metrics"
+    },
+    {
+      "category": "Dashboard",
+      "name": "Page 'demand' renders without errors",
+      "status": "PASS",
+      "expected": "page renders without error",
+      "actual": "no error",
+      "detail": "8 charts, 0 metrics"
+    },
+    {
+      "category": "Dashboard",
+      "name": "Page 'statistics' renders without errors",
+      "status": "PASS",
+      "expected": "page renders without error",
+      "actual": "no error",
+      "detail": "2 charts, 3 metrics"
+    },
+    {
+      "category": "Dashboard",
+      "name": "Page 'regression' renders without errors",
+      "status": "PASS",
+      "expected": "page renders without error",
+      "actual": "no error",
+      "detail": "9 charts, 11 metrics"
+    },
+    {
+      "category": "Dashboard",
+      "name": "Page 'forecasting' renders without errors",
+      "status": "PASS",
+      "expected": "page renders without error",
+      "actual": "no error",
+      "detail": "4 charts, 6 metrics"
+    },
+    {
+      "category": "Dashboard",
+      "name": "Page 'sensitivity' renders without errors",
+      "status": "PASS",
+      "expected": "page renders without error",
+      "actual": "no error",
+      "detail": "4 charts, 4 metrics"
+    },
+    {
+      "category": "Dashboard",
+      "name": "Page 'scenarios' renders without errors",
+      "status": "PASS",
+      "expected": "page renders without error",
+      "actual": "no error",
+      "detail": "4 charts, 0 metrics"
+    },
+    {
+      "category": "Dashboard",
+      "name": "Page 'quality' renders without errors",
+      "status": "PASS",
+      "expected": "page renders without error",
+      "actual": "no error",
+      "detail": "2 charts, 4 metrics"
+    },
+    {
+      "category": "Dashboard",
+      "name": "Overview KPI cards equal the independently computed KPIs",
+      "status": "PASS",
+      "expected": "Average daily rentals=4,504; Registered rental share=81.2%; Peak-hour average demand=461 per hour",
+      "actual": "Average daily rentals=4,504; Registered rental share=81.2%; Peak-hour average demand=461 per hour",
+      "detail": ""
+    },
+    {
+      "category": "Dashboard",
+      "name": "Forecast page: horizon selector changes the summary to the correct values",
+      "status": "PASS",
+      "expected": "7, 14 and 30-day summaries match the saved projection",
+      "actual": "all match",
+      "detail": ""
+    },
+    {
+      "category": "Dashboard",
+      "name": "Regression predictor shows the saved model's own prediction",
+      "status": "PASS",
+      "expected": "195",
+      "actual": "195",
+      "detail": "prediction recomputed by loading the saved model directly"
+    },
+    {
+      "category": "Dashboard",
+      "name": "Sensitivity what-if matches the saved scenario table (summer, +5 C)",
+      "status": "PASS",
+      "expected": "Baseline daily demand=7,389; Percentage change=-13.4%",
+      "actual": "Baseline daily demand=7,389; Percentage change=-13.4%",
+      "detail": ""
+    }
+  ]
+}

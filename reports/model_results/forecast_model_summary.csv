@@ -1,0 +1,12 @@
+model,avg_mase,avg_mae,avg_rmse,completeness,family,complexity,description,share_converged
+"ETS(A,N,N)",1.1114293865223477,929.2543837510958,1292.4899653551997,1.0,ets,1,"Exponential smoothing: additive error, level only (no trend), no seasonality.",1.0
+"ETS(A,N,A)",1.1131313013556012,931.0359455006147,1285.8959945361182,1.0,ets,2,"Exponential smoothing: additive error, level only (no trend), additive weekly seasonality.",1.0
+"SARIMA(1,1,1)(0,1,1)7 on log scale",1.1551606940971058,967.1117924399929,1346.6819731552612,1.0,sarima,4,"Seasonal ARIMA (1, 1, 1) x (0, 1, 1) with weekly period 7, fitted to log(cnt).",1.0
+"SARIMA(1,1,1)(1,0,1)7 on log scale",1.173176410640434,980.4983573319352,1318.841518845743,1.0,sarima,4,"Seasonal ARIMA (1, 1, 1) x (1, 0, 1) with weekly period 7, fitted to log(cnt).",1.0
+"ARIMA(1,1,1) on log scale",1.17350802932587,980.672591246208,1319.3854973781272,1.0,sarima,3,"ARIMA (1, 1, 1), no seasonal terms, fitted to log(cnt).",1.0
+"ETS(A,Ad,N) on log scale",1.1823913849075218,990.3328050443118,1334.1312862899165,1.0,ets,2,"Exponential smoothing: additive error, damped additive trend, no seasonality, fitted to log(cnt).",1.0
+Seasonal average (last 4 same weekdays),1.1964509549571796,1000.2102645502646,1372.3847173361316,1.0,baseline,0,Each future day equals the mean of the last 4 observations with the same weekday (no trend).,1.0
+"ETS(A,Ad,A) on log scale",1.1995406204366994,1005.0430116844719,1341.6173960624226,1.0,ets,3,"Exponential smoothing: additive error, damped additive trend, additive weekly seasonality, fitted to log(cnt).",1.0
+Seasonal naive (same weekday last week),1.3497628095430174,1131.9112169312168,1596.8612209832925,1.0,baseline,0,Each future day equals the most recent observation with the same position in the 7-day cycle.,1.0
+Naive (last value),1.366630001614982,1143.5321340388007,1567.6728287450467,1.0,baseline,0,Every future day equals the last observed day.,1.0
+Annual seasonal naive x year-over-year growth,1.7138531574904805,1427.4160832730734,2011.791898713006,1.0,baseline,0,Each future day equals the same weekday one year earlier (lag 364) scaled by the ratio of the last 28 days to the same 28 days a year earlier. Tests whether an annual pattern helps.,1.0

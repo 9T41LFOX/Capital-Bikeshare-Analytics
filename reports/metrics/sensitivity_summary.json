@@ -1,0 +1,18 @@
+{
+  "model": "HistGradientBoosting (Poisson loss)",
+  "n_scenarios_per_season": 12,
+  "n_seasons": 4,
+  "robustness_models": [
+    "Poisson GLM",
+    "HistGradientBoosting"
+  ],
+  "share_scenarios_all_models_agree_on_direction": 0.8863636363636364,
+  "n_scenarios_clipped": 0,
+  "baseline_definition": "typical clear-weather 2012 working day per season (hourly medians)",
+  "representative_months": {
+    "1": 2,
+    "2": 5,
+    "3": 8,
+    "4": 11
+  }
+}

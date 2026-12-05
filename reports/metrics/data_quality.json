@@ -1,0 +1,319 @@
+{
+  "datasets": {
+    "day": {
+      "rows": 731,
+      "columns": 16,
+      "date_min": "2011-01-01",
+      "date_max": "2012-12-31"
+    },
+    "hour": {
+      "rows": 17379,
+      "columns": 17,
+      "date_min": "2011-01-01",
+      "date_max": "2012-12-31"
+    }
+  },
+  "validation": {
+    "day": [
+      {
+        "name": "no_missing_values",
+        "passed": true,
+        "detail": "0 missing cells"
+      },
+      {
+        "name": "no_duplicate_rows",
+        "passed": true,
+        "detail": "0 duplicated rows"
+      },
+      {
+        "name": "unique_key",
+        "passed": true,
+        "detail": "0 duplicated dteday keys"
+      },
+      {
+        "name": "instant_is_sequential",
+        "passed": true,
+        "detail": "instant runs 1..n without gaps"
+      },
+      {
+        "name": "date_range_as_documented",
+        "passed": true,
+        "detail": "2011-01-01 to 2012-12-31"
+      },
+      {
+        "name": "daily_calendar_complete",
+        "passed": true,
+        "detail": "731 consecutive days"
+      },
+      {
+        "name": "categorical_codes_valid",
+        "passed": true,
+        "detail": "all codes within Readme ranges"
+      },
+      {
+        "name": "yr_matches_date",
+        "passed": true,
+        "detail": "yr == year(dteday) - 2011"
+      },
+      {
+        "name": "mnth_matches_date",
+        "passed": true,
+        "detail": "mnth == month(dteday)"
+      },
+      {
+        "name": "weekday_matches_date_sunday0",
+        "passed": true,
+        "detail": "weekday coding is 0=Sunday ... 6=Saturday"
+      },
+      {
+        "name": "season_follows_date_rule",
+        "passed": true,
+        "detail": "0 rows disagree; season 1 = Dec 21-Mar 20 (winter), 2 spring, 3 summer, 4 fall"
+      },
+      {
+        "name": "workingday_logic",
+        "passed": true,
+        "detail": "0 rows violate workingday = weekday(Mon-Fri) & not holiday"
+      },
+      {
+        "name": "counts_non_negative",
+        "passed": true,
+        "detail": "0 negative counts"
+      },
+      {
+        "name": "cnt_equals_casual_plus_registered",
+        "passed": true,
+        "detail": "0 rows violate cnt = casual + registered"
+      },
+      {
+        "name": "normalised_values_in_unit_interval",
+        "passed": true,
+        "detail": "temp, atemp, hum, windspeed all within [0, 1]"
+      }
+    ],
+    "hour": [
+      {
+        "name": "no_missing_values",
+        "passed": true,
+        "detail": "0 missing cells"
+      },
+      {
+        "name": "no_duplicate_rows",
+        "passed": true,
+        "detail": "0 duplicated rows"
+      },
+      {
+        "name": "unique_key",
+        "passed": true,
+        "detail": "0 duplicated dteday/hr keys"
+      },
+      {
+        "name": "instant_is_sequential",
+        "passed": true,
+        "detail": "instant runs 1..n without gaps"
+      },
+      {
+        "name": "date_range_as_documented",
+        "passed": true,
+        "detail": "2011-01-01 to 2012-12-31"
+      },
+      {
+        "name": "categorical_codes_valid",
+        "passed": true,
+        "detail": "all codes within Readme ranges"
+      },
+      {
+        "name": "yr_matches_date",
+        "passed": true,
+        "detail": "yr == year(dteday) - 2011"
+      },
+      {
+        "name": "mnth_matches_date",
+        "passed": true,
+        "detail": "mnth == month(dteday)"
+      },
+      {
+        "name": "weekday_matches_date_sunday0",
+        "passed": true,
+        "detail": "weekday coding is 0=Sunday ... 6=Saturday"
+      },
+      {
+        "name": "season_follows_date_rule",
+        "passed": true,
+        "detail": "0 rows disagree; season 1 = Dec 21-Mar 20 (winter), 2 spring, 3 summer, 4 fall"
+      },
+      {
+        "name": "workingday_logic",
+        "passed": true,
+        "detail": "0 rows violate workingday = weekday(Mon-Fri) & not holiday"
+      },
+      {
+        "name": "counts_non_negative",
+        "passed": true,
+        "detail": "0 negative counts"
+      },
+      {
+        "name": "cnt_equals_casual_plus_registered",
+        "passed": true,
+        "detail": "0 rows violate cnt = casual + registered"
+      },
+      {
+        "name": "normalised_values_in_unit_interval",
+        "passed": true,
+        "detail": "temp, atemp, hum, windspeed all within [0, 1]"
+      }
+    ]
+  },
+  "quality_flags": {
+    "day": {
+      "hum_equals_zero": 1,
+      "hum_equals_one": 0,
+      "windspeed_equals_zero": 0,
+      "atemp_equals_zero_or_one": 0,
+      "weathersit_equals_4": 0
+    },
+    "hour": {
+      "hum_equals_zero": 22,
+      "hum_equals_one": 270,
+      "windspeed_equals_zero": 2180,
+      "atemp_equals_zero_or_one": 3,
+      "weathersit_equals_4": 3
+    }
+  },
+  "gaps": {
+    "expected_slots": 17544,
+    "observed_slots": 17379,
+    "absent_slots": 165,
+    "absent_share_pct": 0.9404924760601915,
+    "dates_with_absent_slots": 76,
+    "absent_slots_per_date_distribution": {
+      "1": 62,
+      "2": 6,
+      "6": 2,
+      "7": 1,
+      "8": 1,
+      "12": 1,
+      "13": 1,
+      "16": 1,
+      "23": 1
+    },
+    "absent_by_hour": {
+      "0": 5,
+      "1": 7,
+      "2": 16,
+      "3": 34,
+      "4": 34,
+      "5": 14,
+      "6": 6,
+      "7": 4,
+      "8": 4,
+      "9": 4,
+      "10": 4,
+      "11": 4,
+      "12": 3,
+      "13": 2,
+      "14": 2,
+      "15": 2,
+      "16": 1,
+      "17": 1,
+      "18": 3,
+      "19": 3,
+      "20": 3,
+      "21": 3,
+      "22": 3,
+      "23": 3
+    },
+    "absent_overnight_0_5": 110,
+    "absent_overnight_0_5_share_pct": 66.66666666666666,
+    "n_runs": 75,
+    "run_length_distribution": {
+      "1": 64,
+      "2": 6,
+      "6": 1,
+      "12": 1,
+      "13": 1,
+      "22": 1,
+      "36": 1
+    },
+    "extended_runs": [
+      {
+        "start": "2011-01-18 00:00:00",
+        "end": "2011-01-18 11:00:00",
+        "n_hours": 12
+      },
+      {
+        "start": "2011-01-26 18:00:00",
+        "end": "2011-01-27 15:00:00",
+        "n_hours": 22
+      },
+      {
+        "start": "2011-02-22 00:00:00",
+        "end": "2011-02-22 05:00:00",
+        "n_hours": 6
+      },
+      {
+        "start": "2011-08-27 18:00:00",
+        "end": "2011-08-28 06:00:00",
+        "n_hours": 13
+      },
+      {
+        "start": "2012-10-29 01:00:00",
+        "end": "2012-10-30 12:00:00",
+        "n_hours": 36
+      }
+    ],
+    "extended_run_slots": 89,
+    "extended_run_share_pct": 53.939393939393945
+  },
+  "gap_evidence": {
+    "min_observed_cnt_in_hourly_file": 1,
+    "n_observed_rows_with_cnt_zero": 0,
+    "neighbour_hours_checked": 150,
+    "neighbour_cnt_vs_typical_median": 0.29567530837841205,
+    "neighbour_share_below_typical": 0.9333333333333333,
+    "overnight_observed_count_frequencies_hours_0_5": {
+      "cnt_1": 150,
+      "cnt_2": 191,
+      "cnt_3": 214,
+      "cnt_4": 219,
+      "cnt_5": 249
+    },
+    "overnight_absent_slots_hours_0_5": 110,
+    "mean_daily_cnt_days_with_gaps": 2048.315789473684,
+    "mean_daily_cnt_days_without_gaps": 4789.323664122137,
+    "median_daily_cnt_days_with_gaps": 1727.0,
+    "median_daily_cnt_days_without_gaps": 4694.0
+  },
+  "reconciliation": {
+    "days_compared": 731,
+    "days_with_any_mismatch": 0,
+    "max_abs_difference": {
+      "casual": 0,
+      "registered": 0,
+      "cnt": 0
+    },
+    "daily_weather_max_abs_diff_vs_hourly_mean": 5.217391303435903e-07,
+    "daily_weather_equals_mean_of_observed_hours": true
+  },
+  "zero_fill_sensitivity": {
+    "peak_hour_observed_only": 17,
+    "peak_mean_observed_only": 461.45205479452056,
+    "peak_n_observed": 730,
+    "peak_hour_zero_filled": 17,
+    "peak_mean_zero_filled": 460.8207934336525,
+    "hour_with_largest_difference": 3,
+    "largest_abs_pct_difference": 4.6511627906976605,
+    "mean_hourly_observed_only": 189.46308763450142,
+    "mean_hourly_zero_filled": 187.68120155038758
+  },
+  "treatment_decisions": [
+    "Raw CSV files are never modified; checksums are verified by `python main.py verify-data`.",
+    "Absent hourly slots are NOT imputed and NOT silently zero-filled in the modelling table.",
+    "hour_clean.csv contains exactly the observed hourly records plus derived/flag columns.",
+    "hour_grid_zero_filled.csv (absent slots set to 0 rentals, weather left blank) is used only for count-based sensitivity checks of the hourly KPIs.",
+    "Suspicious values (hum = 0, windspeed = 0, atemp at 0 or 1) are flagged, not altered or removed.",
+    "Outliers are investigated and annotated, never deleted.",
+    "Season codes are unchanged; labels follow the calendar dates (the Readme labels are inconsistent).",
+    "Daily forecasting uses day.csv (complete calendar); hourly regression uses observed hourly records."
+  ]
+}

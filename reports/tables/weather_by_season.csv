@@ -1,0 +1,5 @@
+season_label,count_1 Clear/Few clouds,count_2 Mist/Cloudy,count_3 Light snow/rain,mean_1 Clear/Few clouds,mean_2 Mist/Cloudy,mean_3 Light snow/rain
+Fall,103,65,10,5043.563106796117,4654.0,1961.6
+Spring,113,68,3,5548.548672566371,4236.705882352941,1169.0
+Summer,136,48,4,5878.257352941177,5222.479166666667,2751.75
+Winter,111,66,4,2811.135135135135,2357.1666666666665,934.75

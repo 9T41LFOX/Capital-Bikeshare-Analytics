@@ -1,0 +1,239 @@
+{
+  "selected_model": "ETS(A,N,N)",
+  "selection": {
+    "rule": "simplest model within 5% of the best average MASE over horizons [7, 14, 30]",
+    "best_model": "ETS(A,N,N)",
+    "best_avg_mase": 1.1114293865223477,
+    "threshold_avg_mase": 1.167000855848465,
+    "eligible": [
+      {
+        "model": "ETS(A,N,N)",
+        "avg_mase": 1.1114293865223477,
+        "complexity": 1
+      },
+      {
+        "model": "ETS(A,N,A)",
+        "avg_mase": 1.1131313013556012,
+        "complexity": 2
+      },
+      {
+        "model": "SARIMA(1,1,1)(0,1,1)7 on log scale",
+        "avg_mase": 1.1551606940971058,
+        "complexity": 4
+      }
+    ],
+    "chosen": "ETS(A,N,N)",
+    "chosen_avg_mase": 1.1114293865223477,
+    "seasonal_naive_avg_mase": 1.3497628095430174,
+    "improvement_vs_seasonal_naive_pct": 17.657429982187843,
+    "excluded_for_incompleteness": []
+  },
+  "n_origins": 45,
+  "origin_step_days": 7,
+  "horizon": 30,
+  "first_forecast_date": "2012-01-28",
+  "last_forecast_date": "2012-12-30",
+  "history": [
+    "2011-01-01",
+    "2012-12-31"
+  ],
+  "n_days": 731,
+  "future_period": [
+    "2013-01-01",
+    "2013-01-30"
+  ],
+  "projection_label": "Model-generated projection from 2011-2012 historical data. Not verified real-time demand.",
+  "calibration": {
+    "1-7": {
+      "80": [
+        -0.28608227085411314,
+        0.19107017447849745
+      ],
+      "95": [
+        -0.7161237189359855,
+        0.3015911154592625
+      ],
+      "n": 315
+    },
+    "8-14": {
+      "80": [
+        -0.31668925792984304,
+        0.2160136281562845
+      ],
+      "95": [
+        -0.7397918654761467,
+        0.3566668500353928
+      ],
+      "n": 315
+    },
+    "15-30": {
+      "80": [
+        -0.33966125950525594,
+        0.23888206074258278
+      ],
+      "95": [
+        -0.9550303879782714,
+        0.47179924312044946
+      ],
+      "n": 720
+    }
+  },
+  "calibration_check": {
+    "calibrated_on_origins": 22,
+    "evaluated_on_origins": 23,
+    "calibrated_coverage80": 0.8202898550724638,
+    "model_based_coverage80": 0.7898550724637681,
+    "calibrated_coverage95": 0.9478260869565217,
+    "model_based_coverage95": 0.9014492753623189
+  },
+  "diagnostics": {
+    "strengths": {
+      "trend_strength": 0.7275102816975045,
+      "weekly_seasonal_strength": 0.020219447916081545
+    },
+    "annual": {
+      "n_full_annual_cycles": 2,
+      "shape_correlation_2011_vs_2012": 0.8738206447155199,
+      "growth_pct_by_month": {
+        "1": 156.18176094021013,
+        "2": 104.3331133423921,
+        "3": 162.86829021719228,
+        "4": 87.76583582718341,
+        "5": 43.02771009033006,
+        "6": 40.40640950825922,
+        "7": 44.27170577181834,
+        "8": 60.10615837558677,
+        "9": 75.46929383527453,
+        "10": 40.02101005603382,
+        "11": 49.61957647187363,
+        "12": 31.36850350173537
+      },
+      "growth_pct_min": 31.36850350173537,
+      "growth_pct_max": 162.86829021719228,
+      "caveat": "Two cycles allow one repeat only; an annual seasonal period cannot be validated or fitted reliably."
+    }
+  },
+  "n_failures": 0,
+  "future_fit_notes": [],
+  "reliability": {
+    "last7_mean": 1789.857142857143,
+    "previous21_mean": 4529.047619047619,
+    "ratio": 0.3951950373252024,
+    "threshold": 0.7,
+    "flag": true,
+    "note": "The last 7 days average 1,790 rentals/day, only 40% of the previous three weeks (4,529). Models that weight recent days heavily will carry this dip forward, so the projection is probably too low."
+  },
+  "stress_test": [
+    {
+      "model": "Naive (last value)",
+      "train_end": "2011-12-31",
+      "mean_forecast": 2485.0,
+      "actual_mean": 3074.5,
+      "mae": 830.4333333333333,
+      "bias": -589.5,
+      "bias_pct": -19.17384940640755,
+      "note": ""
+    },
+    {
+      "model": "Seasonal naive (same weekday last week)",
+      "train_end": "2011-12-31",
+      "mean_forecast": 1861.3,
+      "actual_mean": 3074.5,
+      "mae": 1300.4666666666667,
+      "bias": -1213.2,
+      "bias_pct": -39.46007480891202,
+      "note": ""
+    },
+    {
+      "model": "Seasonal average (last 4 same weekdays)",
+      "train_end": "2011-12-31",
+      "mean_forecast": 2711.85,
+      "actual_mean": 3074.5,
+      "mae": 696.85,
+      "bias": -362.65,
+      "bias_pct": -11.795413888437146,
+      "note": ""
+    },
+    {
+      "model": "Annual seasonal naive x year-over-year growth",
+      "train_end": "2011-12-31",
+      "mean_forecast": null,
+      "actual_mean": 3074.5,
+      "mae": null,
+      "bias": null,
+      "bias_pct": null,
+      "note": "ValueError: not enough history for the annual comparator"
+    },
+    {
+      "model": "ETS(A,N,N)",
+      "train_end": "2011-12-31",
+      "mean_forecast": 2281.815467496873,
+      "actual_mean": 3074.5,
+      "mae": 910.4896883354181,
+      "bias": -792.684532503127,
+      "bias_pct": -25.782551065315552,
+      "note": ""
+    },
+    {
+      "model": "ETS(A,N,A)",
+      "train_end": "2011-12-31",
+      "mean_forecast": 2283.693209918808,
+      "actual_mean": 3074.5,
+      "mae": 913.4234637124212,
+      "bias": -790.8067900811918,
+      "bias_pct": -25.72147634025669,
+      "note": ""
+    },
+    {
+      "model": "ETS(A,Ad,N) on log scale",
+      "train_end": "2011-12-31",
+      "mean_forecast": 2128.254752067742,
+      "actual_mean": 3074.5,
+      "mae": 1023.3022291116285,
+      "bias": -946.2452479322582,
+      "bias_pct": -30.777207608790302,
+      "note": ""
+    },
+    {
+      "model": "ETS(A,Ad,A) on log scale",
+      "train_end": "2011-12-31",
+      "mean_forecast": 2133.2335426417244,
+      "actual_mean": 3074.5,
+      "mae": 1016.595486493142,
+      "bias": -941.2664573582754,
+      "bias_pct": -30.615269388787624,
+      "note": ""
+    },
+    {
+      "model": "ARIMA(1,1,1) on log scale",
+      "train_end": "2011-12-31",
+      "mean_forecast": 2222.6047619718183,
+      "actual_mean": 3074.5,
+      "mae": 951.117776596004,
+      "bias": -851.8952380281819,
+      "bias_pct": -27.70841561321131,
+      "note": ""
+    },
+    {
+      "model": "SARIMA(1,1,1)(1,0,1)7 on log scale",
+      "train_end": "2011-12-31",
+      "mean_forecast": 2235.6909714495505,
+      "actual_mean": 3074.5,
+      "mae": 964.8225233685558,
+      "bias": -838.8090285504488,
+      "bias_pct": -27.282778616049754,
+      "note": ""
+    },
+    {
+      "model": "SARIMA(1,1,1)(0,1,1)7 on log scale",
+      "train_end": "2011-12-31",
+      "mean_forecast": 2237.2945560503654,
+      "actual_mean": 3074.5,
+      "mae": 941.8233855308073,
+      "bias": -837.2054439496351,
+      "bias_pct": -27.230621042434045,
+      "note": ""
+    }
+  ],
+  "elapsed_seconds": 26.6
+}

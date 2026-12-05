@@ -1,0 +1,802 @@
+[
+  {
+    "test_id": "T1_daytype_daily_volume",
+    "research_question": "Does mean daily demand differ between working days and non-working days (weekends and holidays)?",
+    "null_hypothesis": "mu_working = mu_nonworking",
+    "alternative_hypothesis": "mu_working != mu_nonworking",
+    "primary_method": "Welch two-sample t-test",
+    "why_appropriate": "Both groups have n >= 30 and |skewness| < 1, so the Welch t-test (no equal-variance assumption) is appropriate; Mann-Whitney U is reported as a robustness check.",
+    "assumption_checks": {
+      "normality": {
+        "working days": {
+          "n": 500,
+          "shapiro_W": 0.9765785019014765,
+          "shapiro_p": 3.4893741163511947e-07,
+          "skewness": -0.07436039395201306
+        },
+        "non-working days": {
+          "n": 231,
+          "shapiro_W": 0.9761085983293893,
+          "shapiro_p": 0.0006034593362979417,
+          "skewness": 0.038755791277427835
+        }
+      },
+      "equal_variance_levene": {
+        "statistic": 4.345365092777056,
+        "p_value": 0.037457323247033575
+      },
+      "independence": {
+        "acf_lag1_raw_daily_cnt": 0.8461804479368015,
+        "acf_lag1_detrended": 0.2928661079767569,
+        "acf_lag7_detrended": -0.11033987456905173,
+        "approx_95pct_bound_if_independent": 0.07350574286050023
+      }
+    },
+    "statistic_name": "Welch t",
+    "statistic": 1.6013720686967898,
+    "df": 413.93578279295593,
+    "p_value": 0.11005737827017052,
+    "effect_size_name": "Cohen's d",
+    "effect_size": 0.1316087145962892,
+    "effect_magnitude": "negligible",
+    "effect_ci": [
+      -0.010581080897005815,
+      0.23300244273175932
+    ],
+    "ci_description": "95% block-bootstrap CI for the difference in means",
+    "ci": [
+      -18.793939460372666,
+      424.8006400776892
+    ],
+    "reject_null": false,
+    "interpretation": "Mean daily rentals for working days (4,584.8) was 254.7 higher (+5.9%) than for non-working days (4,330.2). Primary test (Welch t-test): p = 0.110, so H0 is not rejected at alpha = 0.05. Cohen's d = 0.13 (negligible); 95% Welch CI for the difference [-57.9, 567.2]; 95% block-bootstrap CI [-18.8, 424.8]. Detrended check (each day divided by its local 21-day level): mean ratio 1.018 vs 0.967, Cohen's d = 0.24, Welch p = 0.005, Mann-Whitney p = 0.014. **The detrended check reaches a different conclusion from the primary test.**",
+    "business_relevance": "Raw daily totals cannot separate the day types because seasonal and growth swings dominate. Relative to each day's local level, working days run about 5.1 percentage points above non-working days (a small effect, d = 0.24). The big operational difference between day types is when in the day demand occurs (Phase 2 hourly profiles), not how much.",
+    "caveats": [
+      "Daily observations are autocorrelated (see independence diagnostics), so p-values are approximate and likely too small; the block-bootstrap CI is the more trustworthy interval.",
+      "A statistical difference is not evidence that day type causes the difference.",
+      "The primary test was fixed in advance and is reported as such. Raw daily volume varies mainly with season and growth, which swamps a small day-type effect; the detrended ratio compares each day with its local level and is the more sensitive comparison. It is reported as a robustness check and is not substituted for the primary result after the fact."
+    ],
+    "details": {
+      "group1": "working days",
+      "group0": "non-working days",
+      "n1": 500,
+      "n0": 231,
+      "mean1": 4584.82,
+      "mean0": 4330.168831168831,
+      "difference_of_means": 254.65116883116843,
+      "percent_difference": 5.8808600486468965,
+      "welch_t": {
+        "statistic": 1.6013720686967898,
+        "df": 413.93578279295593,
+        "p_value": 0.11005737827017052,
+        "diff": 254.65116883116843,
+        "ci_low": -57.93748087170752,
+        "ci_high": 567.2398185340444
+      },
+      "mann_whitney_U": 61893.0,
+      "mann_whitney_p": 0.11860533018550842,
+      "cohens_d": 0.1316087145962892,
+      "cohens_d_block_bootstrap_ci": [
+        -0.010581080897005815,
+        0.23300244273175932
+      ],
+      "rank_biserial": 0.07174025974025966,
+      "block_bootstrap_ci_difference": [
+        -18.793939460372666,
+        424.8006400776892
+      ],
+      "block_length_days": 28,
+      "n_boot": 2000,
+      "unit": "rentals/day",
+      "detrended_check": {
+        "definition": "daily value divided by the centred 21-day mean (removes trend and seasonality)",
+        "n1": 489,
+        "n0": 222,
+        "mean_ratio1": 1.017508782555742,
+        "mean_ratio0": 0.9666302275037209,
+        "welch_t_p": 0.005259269674075499,
+        "mann_whitney_p": 0.014465415471022428,
+        "cohens_d": 0.24368149876448514,
+        "same_conclusion_as_primary": false
+      },
+      "p_value_holm_across_all_tests": 0.11005737827017052,
+      "holm_family_size": 8
+    }
+  },
+  {
+    "test_id": "T2_weather_daily_volume",
+    "research_question": "Does mean daily demand differ across weather situations?",
+    "null_hypothesis": "demand distributions are identical across weather situations",
+    "alternative_hypothesis": "at least one weather situation differs",
+    "primary_method": "Kruskal-Wallis H test",
+    "why_appropriate": "At least one group is small or skewed, so the rank-based Kruskal-Wallis test is primary; ANOVA variants are reported alongside.",
+    "assumption_checks": {
+      "normality": {
+        "1 Clear/Few clouds": {
+          "n": 463,
+          "shapiro_W": 0.9763633509805952,
+          "shapiro_p": 7.898689542627484e-07,
+          "skewness": -0.17985307216530824
+        },
+        "2 Mist/Cloudy": {
+          "n": 247,
+          "shapiro_W": 0.9800283646853196,
+          "shapiro_p": 0.0014986562647186185,
+          "skewness": 0.16866304635849383
+        },
+        "3 Light snow/rain": {
+          "n": 21,
+          "shapiro_W": 0.921331773674956,
+          "shapiro_p": 0.09226351599402866,
+          "skewness": 0.8030677701161801
+        }
+      },
+      "equal_variance_levene": {
+        "statistic": 2.967546907330999,
+        "p_value": 0.052051813640993524
+      },
+      "independence": {
+        "acf_lag1_raw_daily_cnt": 0.8461804479368015,
+        "acf_lag1_detrended": 0.2928661079767569,
+        "acf_lag7_detrended": -0.11033987456905173,
+        "approx_95pct_bound_if_independent": 0.07350574286050023
+      }
+    },
+    "statistic_name": "H",
+    "statistic": 67.17520449165305,
+    "df": 2,
+    "p_value": 2.588747451005407e-15,
+    "effect_size_name": "epsilon-squared",
+    "effect_size": 0.09202082807075761,
+    "effect_magnitude": "medium",
+    "effect_ci": null,
+    "ci_description": "Omnibus tests have no single CI; per-group mean CIs and pairwise difference CIs are in the details and tables",
+    "ci": null,
+    "reject_null": true,
+    "interpretation": "Group means: 1 Clear/Few clouds 4,877 (n = 463), 2 Mist/Cloudy 4,036 (n = 247), 3 Light snow/rain 1,803 (n = 21). Kruskal-Wallis H test: H = 67.18, p < 0.001, so H0 is rejected at alpha = 0.05. epsilon-squared = 0.092 (medium). Pairs that differ after Holm correction: 1 Clear/Few clouds vs 2 Mist/Cloudy, 1 Clear/Few clouds vs 3 Light snow/rain, 2 Mist/Cloudy vs 3 Light snow/rain. Kruskal-Wallis cross-check: H = 67.18, p < 0.001.",
+    "business_relevance": "Demand is associated with weather situation, with the lowest volumes on adverse-weather days. Operational plans should include a weather-conditional demand reduction, but the evidence for the worst category rests on very few days.",
+    "caveats": [
+      "Days are autocorrelated and clustered in time, so the effective sample size is smaller than the number of days.",
+      "Pairwise comparisons use Holm correction within each family; no adjustment is made across different research questions.",
+      "The worst-weather group (code 3) has only 21 days in 17 separate spells; its estimate is imprecise.",
+      "Weather situation is confounded with season and year (see the weather-by-season table); this test shows association, not a weather effect."
+    ],
+    "details": {
+      "groups": {
+        "1 Clear/Few clouds": {
+          "n": 463,
+          "mean": 4876.7861771058315,
+          "sd": 1879.4839889103655,
+          "median": 4844.0
+        },
+        "2 Mist/Cloudy": {
+          "n": 247,
+          "mean": 4035.862348178138,
+          "sd": 1809.1099182808396,
+          "median": 4040.0
+        },
+        "3 Light snow/rain": {
+          "n": 21,
+          "mean": 1803.2857142857142,
+          "sd": 1240.2844489413364,
+          "median": 1817.0
+        }
+      },
+      "classical_anova": {
+        "F": 40.06604492024683,
+        "p": 3.1063172700532037e-17
+      },
+      "welch_anova": {
+        "statistic": 65.17470679253793,
+        "df1": 2.0,
+        "df2": 57.84150432947448,
+        "p_value": 1.521212888628368e-15
+      },
+      "kruskal_wallis": {
+        "H": 67.17520449165305,
+        "p": 2.588747451005407e-15
+      },
+      "eta_squared": 0.0991571685469263,
+      "epsilon_squared": 0.09202082807075761,
+      "posthoc": [
+        {
+          "group_a": "1 Clear/Few clouds",
+          "group_b": "2 Mist/Cloudy",
+          "n_a": 463,
+          "n_b": 247,
+          "mean_a": 4876.7861771058315,
+          "mean_b": 4035.862348178138,
+          "mean_diff_a_minus_b": 840.9238289276936,
+          "welch_ci_low": 557.0488073796105,
+          "welch_ci_high": 1124.7988504757768,
+          "welch_p": 1.0334890319786442e-08,
+          "mann_whitney_p": 9.28732655741394e-09,
+          "rank_biserial": 0.2614615122288193,
+          "cohens_d": 0.45324645029040805,
+          "welch_p_holm": 2.0669780639572885e-08,
+          "mann_whitney_p_holm": 1.857465311482788e-08
+        },
+        {
+          "group_a": "1 Clear/Few clouds",
+          "group_b": "3 Light snow/rain",
+          "n_a": 463,
+          "n_b": 21,
+          "mean_a": 4876.7861771058315,
+          "mean_b": 1803.2857142857142,
+          "mean_diff_a_minus_b": 3073.5004628201173,
+          "welch_ci_low": 2487.005412942173,
+          "welch_ci_high": 3659.9955126980617,
+          "welch_p": 8.830918326221559e-11,
+          "mann_whitney_p": 5.081699054867744e-10,
+          "rank_biserial": 0.8017072919880694,
+          "cohens_d": 1.654785361405763,
+          "welch_p_holm": 2.6492754978664673e-10,
+          "mann_whitney_p_holm": 1.524509716460323e-09
+        },
+        {
+          "group_a": "2 Mist/Cloudy",
+          "group_b": "3 Light snow/rain",
+          "n_a": 247,
+          "n_b": 21,
+          "mean_a": 4035.862348178138,
+          "mean_b": 1803.2857142857142,
+          "mean_diff_a_minus_b": 2232.5766338924236,
+          "welch_ci_low": 1629.9313389896515,
+          "welch_ci_high": 2835.2219287951957,
+          "welch_p": 2.996146951665567e-08,
+          "mann_whitney_p": 2.509069650881019e-07,
+          "rank_biserial": 0.6782340466550993,
+          "cohens_d": 1.2594227075996665,
+          "welch_p_holm": 2.996146951665567e-08,
+          "mann_whitney_p_holm": 2.509069650881019e-07
+        }
+      ],
+      "code3_days": 21,
+      "code3_separate_spells": 17,
+      "p_value_holm_across_all_tests": 5.177494902010814e-15,
+      "holm_family_size": 8
+    }
+  },
+  {
+    "test_id": "T3_season_daily_volume",
+    "research_question": "Does mean daily demand differ across seasons?",
+    "null_hypothesis": "mean daily demand is equal in all four seasons",
+    "alternative_hypothesis": "at least one season differs",
+    "primary_method": "Welch's ANOVA",
+    "why_appropriate": "All groups have n >= 30 and |skewness| < 1; Levene rejects equal variances, so Welch's ANOVA is used. Kruskal-Wallis is reported as a robustness check.",
+    "assumption_checks": {
+      "normality": {
+        "Winter": {
+          "n": 181,
+          "shapiro_W": 0.9380479228138034,
+          "shapiro_p": 4.983483079697071e-07,
+          "skewness": 0.885324332133682
+        },
+        "Spring": {
+          "n": 184,
+          "shapiro_W": 0.9793393749101788,
+          "shapiro_p": 0.007909126399055744,
+          "skewness": -0.26361447839244967
+        },
+        "Summer": {
+          "n": 188,
+          "shapiro_W": 0.9631573590896164,
+          "shapiro_p": 7.678827152710941e-05,
+          "skewness": -0.09623353021418106
+        },
+        "Fall": {
+          "n": 178,
+          "shapiro_W": 0.981484323655573,
+          "shapiro_p": 0.018191938100059646,
+          "skewness": 0.09252268960746657
+        }
+      },
+      "equal_variance_levene": {
+        "statistic": 3.249662351051214,
+        "p_value": 0.021385375904616144
+      },
+      "independence": {
+        "acf_lag1_raw_daily_cnt": 0.8461804479368015,
+        "acf_lag1_detrended": 0.2928661079767569,
+        "acf_lag7_detrended": -0.11033987456905173,
+        "approx_95pct_bound_if_independent": 0.07350574286050023
+      }
+    },
+    "statistic_name": "F",
+    "statistic": 153.99388371770718,
+    "df": [
+      3.0,
+      401.82694593150524
+    ],
+    "p_value": 1.952059371471333e-66,
+    "effect_size_name": "eta-squared",
+    "effect_size": 0.3469916363256654,
+    "effect_magnitude": "large",
+    "effect_ci": null,
+    "ci_description": "Omnibus tests have no single CI; per-group mean CIs and pairwise difference CIs are in the details and tables",
+    "ci": null,
+    "reject_null": true,
+    "interpretation": "Group means: Winter 2,604 (n = 181), Spring 4,992 (n = 184), Summer 5,644 (n = 188), Fall 4,728 (n = 178). Welch's ANOVA: F = 153.99, p < 0.001, so H0 is rejected at alpha = 0.05. eta-squared = 0.347 (large). Pairs that differ after Holm correction: Winter vs Spring, Winter vs Summer, Winter vs Fall, Spring vs Summer, Summer vs Fall. Kruskal-Wallis cross-check: H = 250.93, p < 0.001.",
+    "business_relevance": "Season is strongly associated with demand; planning should use season-specific baselines and allow for the year-over-year growth seen in T5.",
+    "caveats": [
+      "Days are autocorrelated and clustered in time, so the effective sample size is smaller than the number of days.",
+      "Pairwise comparisons use Holm correction within each family; no adjustment is made across different research questions.",
+      "Seasons span two years of different overall demand levels, so season effects are partly mixed with year-to-year growth."
+    ],
+    "details": {
+      "groups": {
+        "Winter": {
+          "n": 181,
+          "mean": 2604.1325966850827,
+          "sd": 1399.942119473515,
+          "median": 2209.0
+        },
+        "Spring": {
+          "n": 184,
+          "mean": 4992.33152173913,
+          "sd": 1695.977234576908,
+          "median": 4941.5
+        },
+        "Summer": {
+          "n": 188,
+          "mean": 5644.303191489362,
+          "sd": 1459.8003814126942,
+          "median": 5353.5
+        },
+        "Fall": {
+          "n": 178,
+          "mean": 4728.162921348315,
+          "sd": 1699.6152610086685,
+          "median": 4634.5
+        }
+      },
+      "classical_anova": {
+        "F": 128.76962156570778,
+        "p": 6.720391362911461e-67
+      },
+      "welch_anova": {
+        "statistic": 153.99388371770718,
+        "df1": 3.0,
+        "df2": 401.82694593150524,
+        "p_value": 1.952059371471333e-66
+      },
+      "kruskal_wallis": {
+        "H": 250.9335046488973,
+        "p": 4.110755793069794e-54
+      },
+      "eta_squared": 0.3469916363256654,
+      "epsilon_squared": 0.3437445269162977,
+      "posthoc": [
+        {
+          "group_a": "Winter",
+          "group_b": "Spring",
+          "n_a": 181,
+          "n_b": 184,
+          "mean_a": 2604.1325966850827,
+          "mean_b": 4992.33152173913,
+          "mean_diff_a_minus_b": -2388.1989250540473,
+          "welch_ci_low": -2708.116405384705,
+          "welch_ci_high": -2068.2814447233895,
+          "welch_p": 2.0625533016422824e-38,
+          "mann_whitney_p": 4.1491205807812677e-32,
+          "rank_biserial": -0.7139082392505405,
+          "cohens_d": -1.5345978552183117,
+          "welch_p_holm": 1.0312766508211412e-37,
+          "mann_whitney_p_holm": 2.0745602903906337e-31
+        },
+        {
+          "group_a": "Winter",
+          "group_b": "Summer",
+          "n_a": 181,
+          "n_b": 188,
+          "mean_a": 2604.1325966850827,
+          "mean_b": 5644.303191489362,
+          "mean_diff_a_minus_b": -3040.170594804279,
+          "welch_ci_low": -3332.9208475882597,
+          "welch_ci_high": -2747.4203420202984,
+          "welch_p": 1.8275113489162004e-62,
+          "mann_whitney_p": 9.835725485069615e-46,
+          "rank_biserial": -0.8546197249324086,
+          "cohens_d": -2.1248714593561324,
+          "welch_p_holm": 1.0965068093497202e-61,
+          "mann_whitney_p_holm": 5.901435291041768e-45
+        },
+        {
+          "group_a": "Winter",
+          "group_b": "Fall",
+          "n_a": 181,
+          "n_b": 178,
+          "mean_a": 2604.1325966850827,
+          "mean_b": 4728.162921348315,
+          "mean_diff_a_minus_b": -2124.030324663232,
+          "welch_ci_low": -2447.566009568756,
+          "welch_ci_high": -1800.4946397577082,
+          "welch_p": 2.3900124937362323e-31,
+          "mann_whitney_p": 5.954906731712997e-28,
+          "rank_biserial": -0.6689117884412441,
+          "cohens_d": -1.3652762284207853,
+          "welch_p_holm": 9.56004997494493e-31,
+          "mann_whitney_p_holm": 2.3819626926851987e-27
+        },
+        {
+          "group_a": "Spring",
+          "group_b": "Summer",
+          "n_a": 184,
+          "n_b": 188,
+          "mean_a": 4992.33152173913,
+          "mean_b": 5644.303191489362,
+          "mean_diff_a_minus_b": -651.9716697502317,
+          "welch_ci_low": -974.9195405878723,
+          "welch_ci_high": -329.02379891259113,
+          "welch_p": 8.675073518101613e-05,
+          "mann_whitney_p": 0.0004759258755691081,
+          "rank_biserial": -0.20949930619796486,
+          "cohens_d": -0.4123720221884472,
+          "welch_p_holm": 0.00017350147036203226,
+          "mann_whitney_p_holm": 0.0009518517511382162
+        },
+        {
+          "group_a": "Spring",
+          "group_b": "Fall",
+          "n_a": 184,
+          "n_b": 178,
+          "mean_a": 4992.33152173913,
+          "mean_b": 4728.162921348315,
+          "mean_diff_a_minus_b": 264.1686003908153,
+          "welch_ci_low": -86.85907127266034,
+          "welch_ci_high": 615.196272054291,
+          "welch_p": 0.13975747342519623,
+          "mann_whitney_p": 0.09077123543573552,
+          "rank_biserial": 0.10283341475329744,
+          "cohens_d": 0.15559768516991512,
+          "welch_p_holm": 0.13975747342519623,
+          "mann_whitney_p_holm": 0.09077123543573552
+        },
+        {
+          "group_a": "Summer",
+          "group_b": "Fall",
+          "n_a": 188,
+          "n_b": 178,
+          "mean_a": 5644.303191489362,
+          "mean_b": 4728.162921348315,
+          "mean_diff_a_minus_b": 916.140270141047,
+          "welch_ci_low": 589.6088068889065,
+          "welch_ci_high": 1242.6717333931874,
+          "welch_p": 6.686180171635225e-08,
+          "mann_whitney_p": 1.8407708355401646e-07,
+          "rank_biserial": 0.315323930193641,
+          "cohens_d": 0.579482079418556,
+          "welch_p_holm": 2.0058540514905676e-07,
+          "mann_whitney_p_holm": 5.522312506620494e-07
+        }
+      ],
+      "p_value_holm_across_all_tests": 9.760296857356665e-66,
+      "holm_family_size": 8
+    }
+  },
+  {
+    "test_id": "T4a_temp_demand_pooled",
+    "research_question": "Is temperature (normalised) associated with daily rentals (pooled 2011-2012)?",
+    "null_hypothesis": "rho = 0",
+    "alternative_hypothesis": "rho != 0",
+    "primary_method": "Pearson correlation test",
+    "why_appropriate": "Both variables are continuous; the scatter plot shows an approximately linear relation. Spearman is reported as a rank-based robustness check; block-bootstrap CI replaces the independence assumption of the Fisher interval.",
+    "assumption_checks": {
+      "n": 731,
+      "skewness_x": -0.05452096476040826,
+      "skewness_y": -0.04735278011900183
+    },
+    "statistic_name": "t",
+    "statistic": 21.759405105263745,
+    "df": 729,
+    "p_value": 2.810622397589449e-81,
+    "effect_size_name": "Pearson r",
+    "effect_size": 0.6274940090334922,
+    "effect_magnitude": "large",
+    "effect_ci": [
+      0.5814368628570706,
+      0.6695421995342076
+    ],
+    "ci_description": "95% block-bootstrap CI for r (primary; Fisher-z CI shown as effect_ci for comparison)",
+    "ci": [
+      0.39628380220488696,
+      0.7535347685817075
+    ],
+    "reject_null": true,
+    "interpretation": "Pearson r = 0.627 (r^2 = 0.394, large), t(729) = 21.76, p < 0.001; 95% Fisher CI [0.581, 0.670]; 95% block-bootstrap CI [0.396, 0.754]. Spearman rho = 0.622 (p < 0.001). The block-bootstrap interval excludes zero, and is 4.1 times wider than the Fisher interval because consecutive days are not independent.",
+    "business_relevance": "Warmer days go with higher demand, so temperature is a useful predictor for the regression model and for what-if analysis.",
+    "caveats": [
+      "Correlation is not causation: temperature moves with season, daylight and holidays.",
+      "Fisher-z intervals assume independent pairs; consecutive days are not independent, so the block-bootstrap interval is preferred.",
+      "Pooling mixes two years with different demand levels; the within-year estimates (T4b, T4c) are the cleaner measures."
+    ],
+    "details": {
+      "scope": "pooled 2011-2012",
+      "n": 731,
+      "spearman_rho": 0.6220344732276183,
+      "spearman_p": 1.6745546422604253e-79,
+      "fisher_ci": [
+        0.5814368628570706,
+        0.6695421995342076
+      ],
+      "block_bootstrap_ci": [
+        0.39628380220488696,
+        0.7535347685817075
+      ],
+      "p_value_holm_across_all_tests": 2.2484979180715593e-80,
+      "holm_family_size": 8
+    }
+  },
+  {
+    "test_id": "T4b_temp_demand_2011",
+    "research_question": "Is temperature (normalised) associated with daily rentals (within 2011)?",
+    "null_hypothesis": "rho = 0",
+    "alternative_hypothesis": "rho != 0",
+    "primary_method": "Pearson correlation test",
+    "why_appropriate": "Both variables are continuous; the scatter plot shows an approximately linear relation. Spearman is reported as a rank-based robustness check; block-bootstrap CI replaces the independence assumption of the Fisher interval.",
+    "assumption_checks": {
+      "n": 365,
+      "skewness_x": -0.05761362184311667,
+      "skewness_y": -0.36065252530144465
+    },
+    "statistic_name": "t",
+    "statistic": 23.082255900457977,
+    "df": 363,
+    "p_value": 3.3984722992884693e-73,
+    "effect_size_name": "Pearson r",
+    "effect_size": 0.7712141978934425,
+    "effect_magnitude": "large",
+    "effect_ci": [
+      0.7260410871287442,
+      0.8097596777774767
+    ],
+    "ci_description": "95% block-bootstrap CI for r (primary; Fisher-z CI shown as effect_ci for comparison)",
+    "ci": [
+      0.52159144234137,
+      0.8559789604800553
+    ],
+    "reject_null": true,
+    "interpretation": "Pearson r = 0.771 (r^2 = 0.595, large), t(363) = 23.08, p < 0.001; 95% Fisher CI [0.726, 0.810]; 95% block-bootstrap CI [0.522, 0.856]. Spearman rho = 0.762 (p < 0.001). The block-bootstrap interval excludes zero, and is 4.0 times wider than the Fisher interval because consecutive days are not independent.",
+    "business_relevance": "Warmer days go with higher demand, so temperature is a useful predictor for the regression model and for what-if analysis.",
+    "caveats": [
+      "Correlation is not causation: temperature moves with season, daylight and holidays.",
+      "Fisher-z intervals assume independent pairs; consecutive days are not independent, so the block-bootstrap interval is preferred."
+    ],
+    "details": {
+      "scope": "within 2011",
+      "n": 365,
+      "spearman_rho": 0.7622909509514889,
+      "spearman_p": 1.4259257805201873e-70,
+      "fisher_ci": [
+        0.7260410871287442,
+        0.8097596777774767
+      ],
+      "block_bootstrap_ci": [
+        0.52159144234137,
+        0.8559789604800553
+      ],
+      "p_value_holm_across_all_tests": 2.3789306095019287e-72,
+      "holm_family_size": 8
+    }
+  },
+  {
+    "test_id": "T4c_temp_demand_2012",
+    "research_question": "Is temperature (normalised) associated with daily rentals (within 2012)?",
+    "null_hypothesis": "rho = 0",
+    "alternative_hypothesis": "rho != 0",
+    "primary_method": "Pearson correlation test",
+    "why_appropriate": "Both variables are continuous; the scatter plot shows an approximately linear relation. Spearman is reported as a rank-based robustness check; block-bootstrap CI replaces the independence assumption of the Fisher interval.",
+    "assumption_checks": {
+      "n": 366,
+      "skewness_x": -0.027413946637904713,
+      "skewness_y": -0.7044754083423327
+    },
+    "statistic_name": "t",
+    "statistic": 19.444819456205288,
+    "df": 364,
+    "p_value": 2.901122600853837e-58,
+    "effect_size_name": "Pearson r",
+    "effect_size": 0.713793198883803,
+    "effect_magnitude": "large",
+    "effect_ci": [
+      0.6595425020036267,
+      0.7606460483918791
+    ],
+    "ci_description": "95% block-bootstrap CI for r (primary; Fisher-z CI shown as effect_ci for comparison)",
+    "ci": [
+      0.4351988527845725,
+      0.7967661035891863
+    ],
+    "reject_null": true,
+    "interpretation": "Pearson r = 0.714 (r^2 = 0.510, large), t(364) = 19.44, p < 0.001; 95% Fisher CI [0.660, 0.761]; 95% block-bootstrap CI [0.435, 0.797]. Spearman rho = 0.700 (p < 0.001). The block-bootstrap interval excludes zero, and is 3.6 times wider than the Fisher interval because consecutive days are not independent.",
+    "business_relevance": "Warmer days go with higher demand, so temperature is a useful predictor for the regression model and for what-if analysis.",
+    "caveats": [
+      "Correlation is not causation: temperature moves with season, daylight and holidays.",
+      "Fisher-z intervals assume independent pairs; consecutive days are not independent, so the block-bootstrap interval is preferred."
+    ],
+    "details": {
+      "scope": "within 2012",
+      "n": 366,
+      "spearman_rho": 0.7001041768426837,
+      "spearman_p": 3.387395225485213e-55,
+      "fisher_ci": [
+        0.6595425020036267,
+        0.7606460483918791
+      ],
+      "block_bootstrap_ci": [
+        0.4351988527845725,
+        0.7967661035891863
+      ],
+      "p_value_holm_across_all_tests": 8.703367802561511e-58,
+      "holm_family_size": 8
+    }
+  },
+  {
+    "test_id": "T5_year_growth",
+    "research_question": "Was mean daily demand different in 2012 than in 2011?",
+    "null_hypothesis": "mu_2012 = mu_2011",
+    "alternative_hypothesis": "mu_2012 != mu_2011",
+    "primary_method": "Welch two-sample t-test",
+    "why_appropriate": "Two non-overlapping periods of >= 365 days with moderate skewness: Welch t-test is appropriate; Mann-Whitney U is a robustness check. Block-bootstrap CIs resample each year separately to respect autocorrelation.",
+    "assumption_checks": {
+      "normality": {
+        "2011": {
+          "n": 365,
+          "shapiro_W": 0.9436173201305732,
+          "shapiro_p": 1.4566995515225415e-10,
+          "skewness": -0.36065252530144465
+        },
+        "2012": {
+          "n": 366,
+          "shapiro_W": 0.9482512593890078,
+          "shapiro_p": 5.085872989991158e-10,
+          "skewness": -0.7044754083423327
+        }
+      },
+      "equal_variance_levene": {
+        "statistic": 14.25388260963985,
+        "p_value": 0.00017273118823657688
+      },
+      "independence": {
+        "acf_lag1_raw_daily_cnt": 0.8461804479368015,
+        "acf_lag1_detrended": 0.2928661079767569,
+        "acf_lag7_detrended": -0.11033987456905173,
+        "approx_95pct_bound_if_independent": 0.07350574286050023
+      }
+    },
+    "statistic_name": "Welch t",
+    "statistic": 18.57770740475173,
+    "df": 685.4970138571425,
+    "p_value": 1.0484385153558816e-62,
+    "effect_size_name": "Cohen's d",
+    "effect_size": 1.3737647971877316,
+    "effect_magnitude": "large",
+    "effect_ci": null,
+    "ci_description": "95% block-bootstrap CI for the difference in means (2012 - 2011)",
+    "ci": [
+      1387.9114971180475,
+      3182.7321500486564
+    ],
+    "reject_null": true,
+    "interpretation": "Mean daily rentals rose from 3,406 in 2011 to 5,600 in 2012 (+64.4%; 95% block-bootstrap CI [35.8%, 105.4%]). Welch t-test: p < 0.001; Cohen's d = 1.37 (large); difference of means 2,194 (95% block-bootstrap CI [1,388, 3,183]).",
+    "business_relevance": "Demand in 2012 was much higher than in 2011, so averages across both years understate current demand and any model must account for growth (e.g. a year term, a trend component, or recent-window baselines).",
+    "caveats": [
+      "The comparison cannot say why demand grew (system expansion, membership, weather, economy are all possible).",
+      "Within-year seasonality inflates the variance of each year, which makes this comparison conservative."
+    ],
+    "details": {
+      "mean_2011": 3405.7616438356163,
+      "mean_2012": 5599.934426229508,
+      "percent_growth": 64.42531838260952,
+      "percent_growth_block_bootstrap_ci": [
+        35.772279612187305,
+        105.43657377796598
+      ],
+      "welch_t": {
+        "statistic": 18.57770740475173,
+        "df": 685.4970138571425,
+        "p_value": 1.0484385153558816e-62,
+        "diff": 2194.172782393892,
+        "ci_low": 1962.2762401856394,
+        "ci_high": 2426.069324602144
+      },
+      "mann_whitney_p": 7.057659374209968e-54,
+      "rank_biserial": 0.660483569129426,
+      "unit": "rentals/day",
+      "p_value_holm_across_all_tests": 4.1937540614235265e-62,
+      "holm_family_size": 8
+    }
+  },
+  {
+    "test_id": "T6_registered_share_daytype",
+    "research_question": "Is the registered share of daily rentals different on working days than on non-working days?",
+    "null_hypothesis": "median/mean registered share is equal in both day types",
+    "alternative_hypothesis": "registered share differs between day types",
+    "primary_method": "Welch two-sample t-test",
+    "why_appropriate": "Both groups have n >= 30 and |skewness| < 1, so the Welch t-test (no equal-variance assumption) is appropriate; Mann-Whitney U is reported as a robustness check.",
+    "assumption_checks": {
+      "normality": {
+        "working days": {
+          "n": 500,
+          "shapiro_W": 0.9580242628973917,
+          "shapiro_p": 9.799802201025538e-11,
+          "skewness": -0.5207764577922368
+        },
+        "non-working days": {
+          "n": 231,
+          "shapiro_W": 0.9630698099884735,
+          "shapiro_p": 1.0854352082648268e-05,
+          "skewness": 0.37176942685975184
+        }
+      },
+      "equal_variance_levene": {
+        "statistic": 116.08272388491957,
+        "p_value": 3.2155552682277375e-25
+      },
+      "independence": {
+        "acf_lag1_raw_daily_cnt": 0.8461804479368015,
+        "acf_lag1_detrended": 0.2928661079767569,
+        "acf_lag7_detrended": -0.11033987456905173,
+        "approx_95pct_bound_if_independent": 0.07350574286050023
+      }
+    },
+    "statistic_name": "Welch t",
+    "statistic": 23.13201136758107,
+    "df": 289.2906657653322,
+    "p_value": 9.554546879625708e-68,
+    "effect_size_name": "Cohen's d",
+    "effect_size": 2.279998584741477,
+    "effect_magnitude": "large",
+    "effect_ci": [
+      2.0051649419940825,
+      2.9881779224618192
+    ],
+    "ci_description": "95% block-bootstrap CI for the difference in means",
+    "ci": [
+      15.47475704056945,
+      18.657596536459845
+    ],
+    "reject_null": true,
+    "interpretation": "Mean registered share (percentage points) for working days (87.7) was 16.8 higher (+23.7%) than for non-working days (70.9). Primary test (Welch t-test): p < 0.001, so H0 is rejected at alpha = 0.05. Cohen's d = 2.28 (large); 95% Welch CI for the difference [15.4, 18.2]; 95% block-bootstrap CI [15.5, 18.7].",
+    "business_relevance": "Registered members make up a larger share on working days, while casual riders matter more on non-working days; the two segments need different operational and marketing attention.",
+    "caveats": [
+      "Daily observations are autocorrelated (see independence diagnostics), so p-values are approximate and likely too small; the block-bootstrap CI is the more trustworthy interval.",
+      "A statistical difference is not evidence that day type causes the difference. Shares are computed per day, so they weight a quiet day the same as a busy day."
+    ],
+    "details": {
+      "group1": "working days",
+      "group0": "non-working days",
+      "n1": 500,
+      "n0": 231,
+      "mean1": 87.74881768348321,
+      "mean0": 70.94981131776464,
+      "difference_of_means": 16.79900636571857,
+      "percent_difference": 23.67730943001447,
+      "welch_t": {
+        "statistic": 23.13201136758107,
+        "df": 289.2906657653322,
+        "p_value": 9.554546879625708e-68,
+        "diff": 16.79900636571857,
+        "ci_low": 15.369654969632938,
+        "ci_high": 18.228357761804197
+      },
+      "mann_whitney_U": 104162.5,
+      "mann_whitney_p": 1.8526536010723086e-68,
+      "cohens_d": 2.279998584741477,
+      "cohens_d_block_bootstrap_ci": [
+        2.0051649419940825,
+        2.9881779224618192
+      ],
+      "rank_biserial": 0.8036796536796538,
+      "block_bootstrap_ci_difference": [
+        15.47475704056945,
+        18.657596536459845
+      ],
+      "block_length_days": 28,
+      "n_boot": 2000,
+      "unit": "percentage points",
+      "p_value_holm_across_all_tests": 5.732728127775425e-67,
+      "holm_family_size": 8
+    }
+  }
+]
